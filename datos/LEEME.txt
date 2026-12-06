@@ -1,5 +1,0 @@
-Colocá aquí los JSON de referencia con estos nombres:
-- base_referencia2023-24.json
-- base_referencia2024-25.json
-- base_referencia2025-26.json
-No reemplazar ni editar estos archivos desde el sistema de relevamiento.
