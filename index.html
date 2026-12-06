@@ -1,0 +1,271 @@
+﻿
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Censo Escolar | Ingreso</title>
+
+<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
+
+<style>
+:root {
+  --navy:#183b63;
+  --blue:#2877b8;
+  --ink:#263548;
+  --muted:#68788b;
+  --line:#dce4ed;
+  --bg:#f2f5f9;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:Arial, sans-serif;
+}
+.login {
+  width:100%;
+  max-width:420px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:32px 26px;
+  box-shadow:0 12px 35px rgba(24,59,99,.09);
+}
+.header {
+  text-align:center;
+  margin-bottom:28px;
+}
+.logo {
+  width:64px;
+  height:64px;
+  margin:0 auto 16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:18px;
+  background:#eaf2fa;
+  color:var(--navy);
+  font-size:32px;
+}
+h1 {
+  margin:0;
+  color:var(--navy);
+  font-size:23px;
+}
+.subtitle {
+  color:var(--muted);
+  font-size:14px;
+  margin-top:9px;
+}
+label {
+  display:block;
+  font-size:14px;
+  font-weight:bold;
+  margin:17px 0 7px;
+}
+input {
+  width:100%;
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  font-size:16px;
+  outline:none;
+}
+input:focus {
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(40,119,184,.12);
+}
+button {
+  width:100%;
+  margin-top:24px;
+  padding:15px;
+  border:0;
+  border-radius:9px;
+  background:var(--navy);
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+button:disabled {
+  opacity:.6;
+  cursor:wait;
+}
+#mensaje {
+  display:none;
+  margin-top:17px;
+  padding:12px;
+  border-radius:8px;
+  background:#fff0f0;
+  color:#a12626;
+  font-size:14px;
+  line-height:1.4;
+}
+.footer {
+  margin-top:24px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<main class="login">
+  <div class="header">
+    <div class="logo">🏫</div>
+    <h1>Censo Escolar</h1>
+    <div class="subtitle">Sistema de relevamiento territorial<br>Período 2026-2027</div>
+  </div>
+
+  <form id="loginForm">
+    <label for="usuario">Usuario</label>
+    <input
+      id="usuario"
+      type="text"
+      placeholder="Ej.: equipo01"
+      autocomplete="username"
+      required
+    >
+
+    <label for="clave">Contraseña</label>
+    <input
+      id="clave"
+      type="password"
+      placeholder="Ingresá tu contraseña"
+      autocomplete="current-password"
+      required
+    >
+
+    <button id="btnIngresar" type="submit">Ingresar al sistema</button>
+    <div id="mensaje" role="alert"></div>
+  </form>
+
+  <div class="footer">
+    Censo Escolar · Sistema de trabajo de campo
+  </div>
+</main>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyBKNTz65plVv9GKiqfYf8KyfY8KyfEKDFURdHhs",
+  authDomain: "censoescolar-aa1c1.firebaseapp.com",
+  projectId: "censoescolar-aa1c1",
+  storageBucket: "censoescolar-aa1c1.firebasestorage.app",
+  messagingSenderId: "714231344522",
+  appId: "1:714231344522:web:d4a7e419c3e3bcd5d6ec73"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+
+const form = document.getElementById("loginForm");
+const boton = document.getElementById("btnIngresar");
+const mensaje = document.getElementById("mensaje");
+
+function mostrarMensaje(texto) {
+  mensaje.textContent = texto;
+  mensaje.style.display = "block";
+}
+
+function mostrarCarga(activo) {
+  boton.disabled = activo;
+  boton.textContent = activo ? "Verificando acceso..." : "Ingresar al sistema";
+}
+
+async function redirigirSegunPerfil(user) {
+  try {
+    const resultado = await user.getIdTokenResult(true);
+    const claims = resultado.claims;
+
+    if (claims.admin === true) {
+      window.location.replace("espadministrador.html");
+      return;
+    }
+
+    if (
+      claims.role === "team" &&
+      claims.teamId &&
+      claims.radio
+    ) {
+      window.location.replace("esptrabajodecampo.html");
+      return;
+    }
+
+    await auth.signOut();
+    mostrarMensaje("La cuenta no tiene un perfil de acceso habilitado.");
+    mostrarCarga(false);
+
+  } catch (error) {
+    mostrarMensaje("No se pudieron verificar los permisos de la cuenta.");
+    mostrarCarga(false);
+  }
+}
+
+// Si ya existe una sesión, identifica el perfil automáticamente.
+auth.onAuthStateChanged(user => {
+  if (user) {
+    mostrarCarga(true);
+    redirigirSegunPerfil(user);
+  }
+});
+
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const usuario = document.getElementById("usuario").value
+    .trim()
+    .toLowerCase();
+
+  const clave = document.getElementById("clave").value;
+
+  if (!/^(administrador|equipo(0[1-9]|1[0-5]))$/.test(usuario)) {
+    mostrarMensaje("Ingresá un usuario válido.");
+    return;
+  }
+
+  mostrarCarga(true);
+  mensaje.style.display = "none";
+
+  try {
+    const correo = usuario + "@censoescolar.com";
+
+    const credencial = await auth.signInWithEmailAndPassword(
+      correo,
+      clave
+    );
+
+    await redirigirSegunPerfil(credencial.user);
+
+  } catch (error) {
+    let texto = "No se pudo iniciar sesión.";
+
+    if (
+      error.code === "auth/invalid-credential" ||
+      error.code === "auth/wrong-password" ||
+      error.code === "auth/user-not-found"
+    ) {
+      texto = "Usuario o contraseña incorrectos.";
+    } else if (error.code === "auth/too-many-requests") {
+      texto = "Demasiados intentos. Esperá unos minutos.";
+    } else if (error.code === "auth/network-request-failed") {
+      texto = "No se pudo conectar. Revisá tu conexión a internet.";
+    }
+
+    mostrarMensaje(texto);
+    mostrarCarga(false);
+  }
+});
+</script>
+
+</body>
+</html>
