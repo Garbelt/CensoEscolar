@@ -1,8 +1,20 @@
-/*
-  Catálogo editable de instituciones.
-  El sistema agrega automáticamente las escuelas que encuentra en la base de referencia.
-  Incorporá aquí las denominaciones oficiales que quieras normalizar, por ejemplo:
-  window.CENSO_CATALOGOS.escuelas = ["Escuela N.º 305", "Jardín N.º 108"];
-*/
+
 window.CENSO_CATALOGOS = window.CENSO_CATALOGOS || {};
-window.CENSO_CATALOGOS.escuelas = [];
+
+window.CENSO_CATALOGOS.escuelas = [
+  "305",
+  "290",
+  "877",
+  "6034",
+  "6035",
+  "CALVARIO",
+  "DEL SOL",
+  "JARDÍN 108",
+  "JARDÍN 225",
+  "44 (COMERCIO)",
+  "456 (ENET)",
+  "670",
+  "OTRA",
+  "EGRESÓ",
+  "ABANDONÓ"
+];
