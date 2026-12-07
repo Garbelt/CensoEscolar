@@ -2,6 +2,5 @@
 window.CENSO_CATALOGOS = window.CENSO_CATALOGOS || {};
 window.CENSO_CATALOGOS.sexo = [
   { value: "F", label: "Femenino" },
-  { value: "M", label: "Masculino" },
-  { value: "Sin información", label: "Sin información" }
+  { value: "M", label: "Masculino" }
 ];
