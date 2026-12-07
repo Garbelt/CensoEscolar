@@ -1,0 +1,2485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#145c3b">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png">
+<title>Censo Escolar | Trabajo de campo</title>
+<style>
+:root{--navy:#183b63;--blue:#2877b8;--ink:#263548;--muted:#68788b;--line:#dce4ed;--bg:#f2f5f9;--white:#fff;--green:#16734a;--amber:#946200;--shadow:0 8px 26px #183b6310}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px Arial,Helvetica,sans-serif}
+header{background:linear-gradient(115deg,#183b63,#245681);color:white;padding:22px max(20px,calc((100% - 1200px)/2))}
+header h1{margin:0;font-size:23px;letter-spacing:.5px}header p{margin:6px 0 0;color:#d6e4f2}
+main{width:min(1200px,calc(100% - 32px));margin:24px auto 50px}.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:22px;box-shadow:var(--shadow);margin-bottom:16px}
+.eyebrow{font-size:11px;letter-spacing:1.1px;text-transform:uppercase;font-weight:bold;color:#6b829b;margin-bottom:7px}
+h2{font-size:21px;color:#203d5b;margin:0 0 8px}h3{font-size:16px;margin:0;color:#234563}
+p.muted,.muted{color:var(--muted);line-height:1.5}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+button{border:0;border-radius:9px;padding:11px 15px;font-weight:700;cursor:pointer;background:#e8eef5;color:#234563;font-size:13px}
+button:hover{filter:brightness(.97)}button.primary{background:var(--blue);color:white}button.dark{background:var(--navy);color:white}button.outline{background:white;border:1px solid var(--line)}button:disabled{opacity:.45;cursor:not-allowed}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff;text-align:left;cursor:pointer;transition:.15s}
+.card:hover{border-color:#7eadd4;box-shadow:0 5px 16px #183b6310;transform:translateY(-1px)}
+.card strong{display:block;color:#23496e;font-size:15px}.card small{display:block;color:var(--muted);margin-top:6px;line-height:1.5}
+.pill{display:inline-flex;align-items:center;border-radius:30px;padding:5px 9px;background:#edf2f7;color:#52667b;font-size:11px;font-weight:bold;white-space:nowrap}
+.pill.green{background:#e5f5ec;color:#176b43}.pill.blue{background:#e8f2fb;color:#21669d}.pill.amber{background:#fff4dc;color:#875b00}
+.hidden{display:none!important}input,select,textarea{font:inherit;color:var(--ink);background:white;border:1px solid #cbd6e1;border-radius:8px;padding:11px;width:100%;min-width:0}
+label{font-size:12px;font-weight:bold;color:#52667b;display:block;margin:0 0 6px}.field{min-width:0}.field input,.field select{margin-bottom:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.search{max-width:430px}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:760px;background:white}
+.firebase-table{width:100%;min-width:0!important;table-layout:fixed}
+.firebase-table th,.firebase-table td{
+ text-align:center!important;
+ padding:6px 4px;
+ font-size:10px;
+ line-height:1.2;
+ white-space:normal;
+ overflow-wrap:anywhere;
+ word-break:normal;
+}
+.firebase-table th{font-size:9px;letter-spacing:0;}
+.firebase-table th:nth-child(1),.firebase-table td:nth-child(1){width:3%}
+.firebase-table th:nth-child(2),.firebase-table td:nth-child(2){width:8%}
+.firebase-table th:nth-child(3),.firebase-table td:nth-child(3){width:8%}
+.firebase-table th:nth-child(4),.firebase-table td:nth-child(4){width:7%}
+.firebase-table th:nth-child(5),.firebase-table td:nth-child(5){width:12%}
+.firebase-table th:nth-child(6),.firebase-table td:nth-child(6){width:5%}
+.firebase-table th:nth-child(7),.firebase-table td:nth-child(7){width:4%}
+.firebase-table th:nth-child(8),.firebase-table td:nth-child(8){width:4%}
+.firebase-table th:nth-child(9),.firebase-table td:nth-child(9){width:8%}
+.firebase-table th:nth-child(10),.firebase-table td:nth-child(10){width:8%}
+.firebase-table th:nth-child(11),.firebase-table td:nth-child(11){width:8%}
+.firebase-table th:nth-child(12),.firebase-table td:nth-child(12){width:14%}
+.firebase-table th:nth-child(13),.firebase-table td:nth-child(13){width:11%}
+th,td{padding:11px 12px;border-bottom:1px solid #e9eef3;text-align:left;vertical-align:middle;font-size:12px}
+th{background:#f2f6fa;color:#536b83;font-size:11px;text-transform:uppercase;letter-spacing:.45px;position:sticky;top:0}
+tbody tr:hover{background:#f8fbfe}tbody tr:last-child td{border-bottom:0}td .mini{padding:7px 9px;font-size:11px}
+.status{margin-top:12px;border-radius:9px;background:#edf5ff;color:#315b80;padding:11px 13px;line-height:1.45}.status.warn{background:#fff5df;color:#805900}.status.good{background:#eaf7ef;color:#176b43}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:16px 0}
+.stat{background:#f5f8fb;border:1px solid #e3eaf1;border-radius:10px;padding:13px}.stat b{display:block;font-size:21px;color:#23496e}.stat span{font-size:11px;color:var(--muted)}
+.navrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.navrow button.active{background:var(--navy);color:white}
+footer{text-align:center;color:#8997a7;font-size:12px;padding:20px}
+dialog{border:0;border-radius:15px;padding:0;width:min(760px,calc(100% - 24px));max-height:92vh;box-shadow:0 18px 60px #0004}
+dialog::backdrop{background:#10223899}.modalhead{background:var(--navy);color:white;padding:17px 21px;font-weight:bold}
+.modalbody{padding:20px;overflow:auto;max-height:72vh}.modalfoot{padding:14px 20px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.address-card{border:1px solid var(--line);border-radius:12px;background:#fff;margin:12px 0;overflow:hidden}
+.address-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 16px;cursor:pointer}
+.address-head:hover{background:#f8fbfe}.address-main{min-width:0}.address-main strong{display:block;color:#23496e;font-size:15px}.address-main small{display:block;color:var(--muted);margin-top:5px}
+.address-detail{padding:0 16px 16px;border-top:1px solid #edf1f5;background:#fcfdff}
+.detail-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:13px 0}
+.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed #cbd6e1;border-radius:10px;background:#fbfcfe}
+.login-panel{max-width:460px;margin:35px auto}
+.install-panel{text-align:center}
+#installAppButton{display:block;min-width:220px;margin:0 auto}
+#offlineLoginButton{display:block;margin:9px auto 0;min-width:220px}
+@media(max-width:650px){main{width:calc(100% - 20px);margin-top:14px}.panel{padding:16px}header{padding:18px 16px}header h1{font-size:20px}.formgrid{grid-template-columns:1fr}.address-head{align-items:flex-start}}
+
+/* Integración del acceso CE y panel inicial */
+:root{--navy:#145c3b;--blue:#16834f;--green:#16834f;--bg:#f3f7f4;--line:#dce8df;--ink:#24352b;--muted:#687a6e}
+body{background:#f3f7f4}
+header{background:linear-gradient(115deg,#145c3b,#1b8050)}
+.login-panel{max-width:440px;margin:42px auto;padding:30px;border-radius:18px}
+.login-brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.login-mark{width:48px;height:48px;border-radius:13px;background:#e5f5eb;color:#145c3b;display:grid;place-items:center;font-size:22px;font-weight:800}
+.login-brand strong{display:block;font-size:18px;color:#145c3b}.login-brand small{color:#718276}
+.login-panel h2{font-size:23px;color:#1c3929}.login-panel button.primary{background:#16834f;width:100%;padding:13px}
+#dashboard{margin-bottom:16px}
+.home-grid{display:none}
+.home-action{border:1px solid #dce8df;border-radius:14px;background:#fff;padding:20px;text-align:left;min-height:142px;cursor:pointer}
+.home-action:hover{border-color:#68a982;box-shadow:0 5px 18px #145c3b12}
+.home-action strong{display:block;color:#145c3b;font-size:17px;margin:10px 0 6px}
+.home-action span{color:#687a6e;line-height:1.45;font-size:13px}
+.home-icon{font-size:25px;color:#16834f}
+.global-actions{position:sticky;top:0;z-index:50;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;background:#f3f7f4;padding:10px 0 12px;margin-bottom:12px}
+.global-actions button{min-height:48px;border:1px solid #cbded1;border-radius:10px;background:#fff;color:#145c3b;font-size:14px;font-weight:800;box-shadow:0 2px 8px #145c3b0b}
+@media(max-width:700px){.home-grid{display:none}.login-panel{margin:20px auto;padding:22px}.global-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.global-actions button{padding:10px 5px;font-size:12px;min-height:46px}}
+.consult-statistics{margin-top:20px;padding-top:16px;border-top:2px solid var(--line)}
+.consult-statistics h3{margin:14px 0 8px;color:#23496e}
+.stats-screen{min-width:900px;width:100%}
+.stats-screen th,.stats-screen td{font-size:9px;padding:5px 3px;text-align:center;white-space:normal}
+.stats-screen tbody th{text-align:left;min-width:170px}
+.totals-screen{min-width:420px;width:min(650px,100%)}
+.disability-screen{min-width:650px;width:min(900px,100%)}
+.firebase-table th.observations-col,.firebase-table td.observations-col{min-width:210px;text-align:left;white-space:normal}
+.observation-item{display:block;margin:2px 0;padding:2px 5px;border-radius:4px;font-size:11px;line-height:1.35}
+.observation-item.essential{color:#a11b1b;background:#fde8e8;font-weight:700}
+.observation-item.optional{color:#176b38;background:#e5f5e9}
+.observation-item.warning{color:#8a4b00;background:#fff0cf;font-weight:700;border:1px solid #f0c36d}
+.observation-item.complete{color:#176b38;background:#e5f5e9;font-weight:700}
+@media print{
+ @page{size:A4 landscape;margin:8mm}
+ body{background:#fff}
+ header,.global-actions,main>section:not(#printArea),#dashboard,#workspaceScreen{display:none!important}
+ #printArea{display:block!important}
+ #printArea table{min-width:0;width:100%;table-layout:fixed}
+ #printArea th,#printArea td{font-size:7pt;padding:3px;border:1px solid #777;white-space:normal;overflow-wrap:anywhere}
+ #printArea h1,#printArea h2,#printArea p{text-align:center}
+ #printArea .print-page-two{break-before:page;page-break-before:always}
+}
+
+</style>
+</head>
+<body>
+<header>
+ <h1>CENSO ESCOLAR</h1>
+ <p>Escuela N.º 305 · Gral. José de San Martín · Sistema de relevamiento 2026-27</p>
+</header>
+
+<main>
+
+<section id="printArea" class="hidden"></section>
+
+<div class="global-actions hidden" id="globalActions" aria-label="Acciones principales">
+ <button type="button" id="actionField">Trabajo de campo</button>
+ <button type="button" id="actionSave">Sincronizar</button>
+ <button type="button" id="actionConsult">Consultar</button>
+ <button type="button" id="actionPrint">Descargar planilla</button>
+</div>
+
+<section class="panel login-panel" id="loginSection">
+ <div class="login-brand"><div class="login-mark">CE</div><div><strong>Censo Escolar</strong><small>Acceso de docentes censistas</small></div></div>
+ <h2>Ingresar al sistema</h2>
+ <p class="muted">Ingresá tu usuario y contraseña asignados.</p>
+ <form id="loginForm">
+  <div class="field"><label for="username">Usuario</label><input id="username" autocomplete="username" placeholder="equipo16" required></div>
+  <div class="field"><label for="password">Contraseña</label><input id="password" type="password" autocomplete="current-password" required></div>
+  <button class="primary" type="submit" id="loginButton">Ingresar</button>
+  <button class="outline" type="button" id="offlineLoginButton" disabled>Ingresar sin conexión</button>
+ </form>
+ <div class="install-panel" id="installPanel" style="margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#f8fbf9">
+  <strong style="display:block;margin-bottom:7px">Usar como aplicación</strong>
+  <button class="outline" type="button" id="installAppButton">Instalar Censo Escolar</button>
+  <p class="muted" id="installStatus" style="font-size:12px;margin:8px 0 0">Para instalar, abrí esta página con conexión desde el navegador del teléfono. La opción depende del navegador.</p>
+  <p class="muted" id="offlineStatus" style="font-size:12px;margin:6px 0 0">El acceso sin conexión se habilita después de un ingreso correcto con Internet y una primera carga de la base de referencia.</p>
+ </div>
+ <div class="status hidden" id="status"></div>
+</section>
+
+<section class="panel hidden" id="setupScreen">
+ <div class="eyebrow">Inicio del sistema</div>
+ <h2>Preparar espacio de trabajo</h2>
+ <p class="muted">La base de referencia se carga automáticamente. El equipo y el territorio se identifican mediante los permisos de tu cuenta.</p>
+
+ <div class="grid">
+  <div class="field">
+   <label>Período del censo</label>
+   <select id="period">
+    <option value="2026-27" selected>2026-27</option>
+   </select>
+  </div>
+ </div>
+
+ <div class="status" id="referenceStatus">Esperando la carga de la base de referencia…</div>
+ <div class="actions" style="margin-top:9px">
+  <button class="outline" id="manualReference">Cargar JSON manualmente</button>
+ </div>
+
+ <div class="status good" id="territoryStatus" style="margin-top:15px">
+  Esperando la identificación del usuario.
+ </div>
+
+ <div class="actions" style="margin-top:14px">
+  <button class="primary" id="enterWorkspace" disabled>Ingresar a mi espacio de trabajo</button>
+ </div>
+
+ <div class="status warn">
+  La identificación territorial utiliza cinco radios oficiales: 01, 02, 03, 04 y 05. Las referencias como 2A, 15B o 50bis son manzanas asignadas a los equipos, no radios. La manzana individual de cada domicilio no se presume ni se completa automáticamente. La base de referencia se conserva sin modificaciones; el trabajo se guarda en una copia independiente.
+ </div>
+</section>
+
+<section class="panel hidden" id="dashboard">
+ <div class="toolbar"><div><div class="eyebrow">Espacio de trabajo</div><h2 id="homeTitle">Acceso autorizado</h2><div class="muted" id="homeSubtitle"></div></div><button class="outline" id="logoutButtonHome">Cerrar sesión</button></div>
+ <div class="home-grid">
+  <button type="button" class="home-action" id="homeField"><span class="home-icon">⌖</span><strong>Trabajo de campo</strong><span>Abrir los domicilios y completar las fichas de los menores.</span></button>
+  <button type="button" class="home-action" id="homeExport"><span class="home-icon">⇧</span><strong>Sincronizar</strong><span>Reintentar el envío de fichas pendientes a Firebase.</span></button>
+  <button type="button" class="home-action" id="homeBase"><span class="home-icon">▤</span><strong>Consultar</strong><span>Ver únicamente las fichas guardadas en Firebase por este equipo durante el relevamiento actual.</span></button>
+ </div>
+ <div class="status" id="homeStatus">Preparando la base de trabajo…</div>
+ <div class="status" id="homeSyncInfo">Cada ficha se guarda automáticamente en el dispositivo y se sincroniza con Firebase cuando hay conexión. Este botón solo reintenta las fichas pendientes.</div>
+</section>
+
+<section class="hidden" id="workspaceScreen">
+ <div class="panel">
+  <div class="toolbar">
+   <div>
+    <div class="eyebrow">Espacio activo · Trabajo de campo</div>
+    <h2 id="workspaceTitle"></h2>
+    <div class="muted" id="workspaceSub"></div>
+   </div>
+   <button class="outline" id="logoutButton">Cerrar sesión</button>
+  </div>
+
+  <div class="statgrid">
+   <div class="stat"><b id="countAddresses">0</b><span>Domicilios del equipo</span></div>
+   <div class="stat"><b id="countVisited">0</b><span>Domicilios relevados</span></div>
+   <div class="stat"><b id="countMinors">0</b><span>Menores registrados</span></div>
+   <div class="stat"><b id="countLogs">0</b><span>Operaciones registradas</span></div>
+  </div>
+
+
+  <div id="fieldToolbar" class="toolbar" style="margin-bottom:13px">
+   <div>
+    <h3>Domicilios asignados al equipo</h3>
+    <div class="muted">Se muestran únicamente los domicilios vinculados a este equipo. Abrí cada uno para consultar y editar las fichas de sus menores.</div>
+   </div>
+   <div class="actions">
+    <button class="primary" id="addAddress">＋ Nuevo domicilio</button>
+    <button id="importBase">Importar base JSON</button>
+    <button id="exportRadio" class="hidden" type="button">Exportar respaldo</button>
+
+   </div>
+  </div>
+
+  <div id="otherToolbar" class="toolbar hidden" style="margin-bottom:12px">
+   <div>
+    <h3 id="viewTitle"></h3>
+    <div class="muted" id="viewDescription"></div>
+   </div>
+   <div class="actions">
+    <button id="exportGeneral">Exportar base general</button>
+    <button id="exportLog">Exportar actividad</button>
+   </div>
+  </div>
+
+  <div class="toolbar" style="margin-bottom:12px">
+   <input class="search" id="search" placeholder="Buscar calle, altura o apellido de un menor…">
+   <div class="actions"><span class="pill blue" id="resultCount">0 domicilios</span></div>
+  </div>
+
+  <div id="content"></div>
+  <div class="status" id="saveStatus">Todavía no se cargó la base de referencia del período.</div>
+  <div class="status" id="syncStatus">Sincronización en la nube: todavía no iniciada.</div>
+ </div>
+</section>
+</main>
+
+<footer>
+ Censo Escolar · La referencia de GitHub es histórica e inmutable. El trabajo de campo se sincroniza en Firebase por período y zona; se conserva una cola local cuando no hay conexión.
+</footer>
+
+<input type="file" id="filePicker" accept=".json,application/json" class="hidden">
+
+<dialog id="addressDialog">
+ <div class="modalhead" id="addressHeading">Nuevo domicilio</div>
+ <form id="addressForm">
+  <div class="modalbody">
+   <input type="hidden" id="addressKey">
+   <div class="formgrid">
+    <div class="field"><label>Calle</label><input id="addressStreet" required></div>
+    <div class="field"><label>Altura</label><input id="addressNumber" required></div>
+    <div class="field"><label>Radio oficial</label><select id="addressRadio"></select></div>
+    <div class="field"><label>Manzana asignada</label><select id="addressBlock" required></select></div>
+    <div class="field">
+     <label>Estado del domicilio</label>
+     <select id="addressState">
+      <option value="pendiente">Pendiente</option>
+      <option value="relevado">Relevado</option>
+      <option value="sin_menores">Visitado: sin menores</option>
+     </select>
+    </div>
+   </div>
+   <label>Observaciones del domicilio</label>
+   <textarea id="addressNotes" rows="3"></textarea>
+  </div>
+  <div class="modalfoot">
+   <button type="button" id="cancelAddress">Cancelar</button>
+   <button class="primary" type="submit">Guardar domicilio</button>
+  </div>
+ </form>
+</dialog>
+
+<dialog id="dniDialog">
+ <div class="modalhead">Identificar al menor</div>
+ <div class="modalbody">
+  <p class="muted" style="margin-top:0">Antes de crear una ficha nueva, buscá al menor en la base general mediante su DNI. La búsqueda incluye todos los radios y domicilios disponibles en esta sesión.</p>
+  <div class="field">
+   <label for="dniLookup">DNI del menor</label>
+   <input id="dniLookup" inputmode="numeric" autocomplete="off" placeholder="Ingresar DNI">
+  </div>
+  <div class="status hidden" id="dniLookupStatus"></div>
+  <div id="dniMatches" class="hidden" style="margin-top:12px"></div>
+ </div>
+ <div class="modalfoot" style="justify-content:space-between">
+  <button type="button" id="cancelDni">Cancelar</button>
+  <div class="actions">
+   <button type="button" id="withoutDni">No tengo el DNI</button>
+   <button type="button" class="primary" id="checkDni">Buscar y continuar</button>
+  </div>
+ </div>
+</dialog>
+
+<dialog id="recordDialog">
+ <div class="modalhead" id="dialogHeading">Datos del menor</div>
+ <form id="recordForm">
+  <div class="modalbody">
+   <input type="hidden" id="recordKey">
+   <div class="formgrid">
+    <div class="field"><label>Apellido</label><input id="apellido"></div>
+    <div class="field"><label>Nombre</label><input id="nombre"></div>
+    <div class="field"><label>DNI</label><input id="dni" inputmode="numeric"></div>
+    <div class="field"><label>Fecha de nacimiento</label><input id="fechaNacimiento" type="date" required></div>
+    <div class="field"><label>Sexo</label><select id="sexo" required></select></div>
+    <div class="field"><label>Concurrirá: escuela (próximo año)</label><select id="escuela"></select></div>
+    <div class="field"><label>Concurrirá: grado / año (próximo año)</label><select id="gradoAnio"></select></div>
+    <div class="field"><label>Si no concurre: último curso aprobado</label><select id="ultimoCursoAprobado"></select></div>
+    <div class="field"><label>Tipo de discapacidad</label><select id="tipoDiscapacidad"></select></div>
+
+   </div>
+   <label>Observaciones</label>
+   <textarea id="observaciones" rows="3"></textarea>
+   <p class="muted" id="recordAddressLabel"></p>
+  </div>
+  <div class="modalfoot">
+   <button type="button" id="cancelDialog">Cancelar</button>
+   <button class="primary" type="submit" id="saveMinorButton">Guardar</button>
+  </div>
+ </form>
+</dialog>
+
+<script src="catalogos/sexo.js"></script>
+<script src="catalogos/escuelas.js"></script>
+<script src="catalogos/grados y años.js"></script>
+<script src="catalogos/últimos cursos aprobados.js"></script>
+<script src="catalogos/discapacidad.js"></script>
+<script>
+window.CENSO_CATALOGOS = window.CENSO_CATALOGOS || {};
+window.CENSO_CATALOGOS.ultimosCursos = [
+ "-", "JARDÍN (4 años)", "NIVEL INICIAL (5 años)",
+ "1° GRADO", "2° GRADO", "3° GRADO", "4° GRADO", "5° GRADO",
+ "6° GRADO", "7° GRADO", "1° AÑO", "2° AÑO", "3° AÑO",
+ "4° AÑO", "5° AÑO", "6° AÑO", "NUNCA CONCURRIÓ"
+];
+</script>
+
+<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-database-compat.js"></script>
+
+<script>
+"use strict";
+
+const firebaseConfig={
+ apiKey:"AIzaSyBKNTz65plVv9GKiqfYf8KyfEKDFURdHhs",
+ databaseURL:"https://censoescolar-aa1c1-default-rtdb.firebaseio.com",
+ authDomain:"censoescolar-aa1c1.firebaseapp.com",
+ projectId:"censoescolar-aa1c1",
+ storageBucket:"censoescolar-aa1c1.firebasestorage.app",
+ messagingSenderId:"714231344522",
+ appId:"1:714231344522:web:d4a7e419c3e3bcd5d6ec73"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth();
+const db=firebase.database();
+const authReady=auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+
+const $=id=>document.getElementById(id);
+
+const RADIOS=["01","02","03","04","05","06","07","08","09","10"];
+
+const PERIODOS={
+ "2026-27":"datos/base_referencia2026-27.json"
+};
+
+const EQUIPOS=[
+ {nombre:"Eliana Luna - Romina Boero",radio:"01",manzanas:["1","2A","2B","6"]},
+ {nombre:"Ma. Belén Villa - Gabriel Beltramino",radio:"01",manzanas:["3","4","5"]},
+ {nombre:"Samanta Broda",radio:"01",manzanas:["7","8","9","10"]},
+ {nombre:"Janina Sangiacomo",radio:"01",manzanas:["11","12","13","14","15","15A","16"]},
+ {nombre:"Daniela Boschi",radio:"01",manzanas:["15B"]},
+ {nombre:"Gabriel Mecozzi",radio:"01",manzanas:["15C"]},
+ {nombre:"Jésica Robledo",radio:"02",manzanas:["17","24","25"]},
+ {nombre:"Virginia Welschen",radio:"02",manzanas:["18","18 Bis","19","19 Bis","20","20 Bis"]},
+ {nombre:"Cecilia Riéffolo",radio:"02",manzanas:["22","23","27"]},
+ {nombre:"Viviana Zaballos",radio:"02",manzanas:["26"]},
+ {nombre:"Liliana Drago",radio:"03",manzanas:["28","29","30","31"]},
+ {nombre:"Marianela Butto",radio:"03",manzanas:["32","33","34","35","36"]},
+ {nombre:"Florencia Altamirano",radio:"04",manzanas:["37","38","39","40","41","42","43","44","45","46"]},
+ {nombre:"Daniela Villagrán",radio:"05",manzanas:["47","48","49"]},
+ {nombre:"Romina Garnero",radio:"05",manzanas:["50","50bis","51","52","53","54","55"]}
+];
+
+let periodo="2026-27";
+let equipo="",radio="",manzanasEquipo=[],view="fieldView",sessionId="",editingId=null,currentAddressId=null;
+let domicilios=[],registros=[],historial=[],baseMeta={};
+let currentConsultRows=[];
+let currentFirebaseRows=[];
+const CENSUS_REFERENCE_DATE="2027-06-30";
+let baseLista=false,referenceData=null,referencePath="",loadSequence=0;
+let referenceBaseMinors=[],referenceBaseAddresses=[],offlineMode=false,offlineExpired=false,referenceSource="",savedWorkCache=null,offlineExpiryTimer=null,offlineExpiresAt=0;
+
+let authUser=null;
+let authRole="";
+let authTeamId="";
+let authClaims=null;
+let zoneId="";
+let zoneData=null;
+let loginUsername="";
+let readOnlyMode=false;
+let authenticatedReady=false;
+const OFFLINE_ACCESS_MS=12*60*60*1000;
+
+/* Sincronización por período y zona. La referencia de GitHub nunca se escribe en Firebase. */
+let cloudRef=null, cloudListener=null, cloudSyncReady=false;
+let cloudBusy=false, pendingOps=[], lastLocalSnapshot=null, lastCloudError="";
+let cloudSnapshotApplying=false;
+let firebaseConsultSnapshot=null;
+
+// Ruta única de la base activa del equipo. No apunta a GitHub ni a la referencia.
+function teamMinorsPath(){
+ if(!zoneId)throw new Error("No se pudo determinar la zona del equipo autenticado.");
+ return `censos/2026-27/zonas/${zoneId}/menores`;
+}
+
+const id=()=>"ce-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8);
+const norm=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+const digits=s=>String(s??"").replace(/\D/g,"");
+
+function normalizeBirthDate(value){
+ if(value===null||value===undefined||value==="")return "";
+ let candidate="";
+ if(typeof value==="number"||(typeof value==="string"&&/^\d{4,6}(?:\.\d+)?$/.test(String(value).trim()))){
+  const serial=Number(value);
+  if(Number.isFinite(serial)&&serial>=20000&&serial<=80000){
+   const date=new Date(Date.UTC(1899,11,30)+Math.round(serial*86400000));
+   candidate=date.toISOString().slice(0,10);
+  }
+ }
+ if(!candidate){
+  const raw=String(value).trim();
+  const iso=raw.match(/^(\d{4}-\d{2}-\d{2})$/);
+  const dmy=raw.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);
+  if(iso)candidate=iso[1];
+  else if(dmy)candidate=`${dmy[3]}-${dmy[2].padStart(2,"0")}-${dmy[1].padStart(2,"0")}`;
+ }
+ return isValidBirthDate(candidate)?candidate:"";
+}
+function isValidBirthDate(value){
+ const m=String(value||"").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+ if(!m)return false;
+ const y=Number(m[1]),mo=Number(m[2]),d=Number(m[3]);
+ const date=new Date(Date.UTC(y,mo-1,d));
+ return y>=1900&&y<=2027&&date.getUTCFullYear()===y&&date.getUTCMonth()===mo-1&&date.getUTCDate()===d;
+}
+function isValidMinorForStats(record){
+ if(!record||!["F","M"].includes(String(record.sexo||"").trim().toUpperCase()))return false;
+ const birth=normalizeBirthDate(record.fechaNacimiento??record.fechaNacimientoOriginal);
+ return isValidBirthDate(birth)&&ageAtCensus(birth)!==null;
+}
+function hasValidCatalogValue(value){
+ const v=String(value??"").trim();
+ const normalized=norm(v);
+ return !!v&&!(["-","—","seleccionar","seleccione","sin dato","no informado"].includes(v.toLowerCase()))&&!!normalized;
+}
+function educationalCompletion(record){
+ const school=hasValidCatalogValue(record?.escuela);
+ const grade=hasValidCatalogValue(record?.gradoAnio);
+ const last=hasValidCatalogValue(record?.ultimoCursoAprobado);
+ const optionA=school&&grade;
+ const optionB=last;
+ return {complete:optionA||optionB,optionA,optionB,school,grade,last};
+}
+function minorObservations(record){
+ const items=[];
+ const sex=String(record?.sexo||"").trim().toUpperCase();
+ if(!["F","M"].includes(sex))items.push({text:"Sexo",essential:true});
+ const birth=normalizeBirthDate(record?.fechaNacimiento??record?.fechaNacimientoOriginal);
+ if(!isValidBirthDate(birth))items.push({text:"Fecha de nacimiento",essential:true});
+ const address=addressPartsOfMinor(record||{});
+ if(!address.calle)items.push({text:"Domicilio: falta calle",essential:true});
+ if(!address.altura)items.push({text:"Domicilio: falta número (debe ser S/N)",essential:true});
+ const edu=educationalCompletion(record);
+ if(!edu.complete)items.push({text:"Escolaridad: completar escuela y grado/año del próximo año, o último curso aprobado si no concurre",essential:true});
+ if(!String(record?.dni||record?.dniOriginal||"").trim())items.push({text:"DNI",essential:false});
+ if(!String(record?.apellido||"").trim())items.push({text:"Apellido",essential:false});
+ if(!String(record?.nombre||"").trim())items.push({text:"Nombre",essential:false});
+ const overAge=isOverAge(record);
+ if(overAge!==null)items.push({text:`SOBREEDAD: ${overAge} años al 30/06/2027`,essential:false,warning:true});
+ return items;
+}
+function renderMinorObservations(record){
+ const items=minorObservations(record);
+ if(!items.length)return '<span class="observation-item complete">Relevamiento completo</span>';
+ return items.map(x=>`<span class="observation-item ${x.warning?"warning":x.essential?"essential":"optional"}">${esc(x.text)}</span>`).join("");
+}
+function ageAtCensusExact(value){
+ const iso=normalizeBirthDate(value);
+ if(!iso)return null;
+ const [y,m,d]=iso.split("-").map(Number);
+ const [ry,rm,rd]=CENSUS_REFERENCE_DATE.split("-").map(Number);
+ let age=ry-y;
+ if(rm<m||(rm===m&&rd<d))age--;
+ return age>=0?age:null;
+}
+function ageAtCensus(value){
+ const age=ageAtCensusExact(value);
+ return age!==null&&age<=18?age:null;
+}
+function isOverAge(record){
+ const age=ageAtCensusExact(record?.fechaNacimiento??record?.fechaNacimientoOriginal);
+ return age!==null&&age>18?age:null;
+}
+// La edad no impide guardar: solo determina si la ficha entra en las estadísticas.
+function isValidMinorForSave(record){
+ if(!record||!["F","M"].includes(String(record.sexo||"").trim().toUpperCase()))return false;
+ const birth=normalizeBirthDate(record.fechaNacimiento??record.fechaNacimientoOriginal);
+ if(!isValidBirthDate(birth))return false;
+ const address=addressPartsOfMinor(record);
+ if(!address.calle||!address.altura)return false;
+ return educationalCompletion(record).complete;
+}
+function ageGroupIndex(age){
+ if(age===null||age===undefined)return -1;
+ if(age<=2)return 0;
+ if(age<=14)return age-2;
+ return age<=18?13:-1;
+}
+function ageGroupLabel(index){
+ return ["0 a 2","3","4","5","6","7","8","9","10","11","12","13","14","15 a 18"][index]||"";
+}
+function schoolCategory(record){
+ const value=norm(record.escuela||"");
+ if(value==="egreso"||value==="egreso escolar"||value==="egreso 2026"||value==="egreso 2027")return 3;
+ if(value==="abandono"||value==="abandono escolar"||value==="abandono 2026"||value==="abandono 2027")return 4;
+ if(value==="falta edad"||value==="falta de edad")return 5;
+ if(value==="305"||/\b305\b/.test(value))return 1;
+ if(value && !["egreso","abandono","falta edad","falta de edad"].includes(value))return 2;
+ return -1;
+}
+function disabilityCategory(record){
+ const value=norm(record.tipoDiscapacidad||"");
+ if(!value)return -1;
+ if(value.includes("mental")||value.includes("intelect"))return 0;
+ if(value.includes("audit"))return 1;
+ if(value.includes("visual"))return 2;
+ if(value.includes("mot"))return 3;
+ return -1;
+}
+function buildCensusStatistics(rows){
+ const school=Array.from({length:6},()=>Array.from({length:14},()=>({v:0,t:0})));
+ const totals=Array.from({length:6},()=>({v:0,t:0}));
+ // Cuatro discapacidades x cuatro grupos etarios; cada celda guarda varones/total.
+ const disability=Array.from({length:4},()=>Array.from({length:4},()=>({v:0,t:0})));
+ const disabilityTotal=Array.from({length:4},()=>({v:0,t:0}));
+ let incomplete=0,validCount=0,overAgeCount=0;
+ (rows||[]).forEach(r=>{
+  if(!isValidMinorForStats(r)){if(isOverAge(r)!==null)overAgeCount++;else incomplete++;return;}
+  const age=ageAtCensus(r.fechaNacimiento??r.fechaNacimientoOriginal);
+  const ai=ageGroupIndex(age);
+  if(ai<0)return;
+  validCount++;
+  const male=String(r.sexo||'').trim().toUpperCase()==='M';
+  // Total del radio: todos los menores, con V separado de T.
+  school[0][ai].t++;totals[0].t++;
+  if(male){school[0][ai].v++;totals[0].v++;}
+  const cat=schoolCategory(r);
+  // Las categorías especiales se cuentan únicamente en las edades indicadas.
+  const eligible=cat===3?(age>=15&&age<=18):
+                 cat===4?(age>=4&&age<=18):
+                 cat===5?(age>=0&&age<=3):
+                 (cat===1||cat===2);
+  if(cat>0&&eligible){
+   school[cat][ai].t++;totals[cat].t++;
+   if(male){school[cat][ai].v++;totals[cat].v++;}
+  }
+  const di=disabilityCategory(r);
+  if(di>=0){
+   const gi=age<=2?0:age<=7?1:age<=12?2:age<=18?3:-1;
+   if(gi>=0){
+    disability[di][gi].t++;
+    disabilityTotal[gi].t++;
+    if(male){disability[di][gi].v++;disabilityTotal[gi].v++;}
+   }
+  }
+ });
+ return {school,totals,disability:[...disability,{total:disabilityTotal}],incomplete,overAgeCount,validCount};
+}
+
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const normalizeRadio=value=>{
+ const raw=String(value??"").trim().toUpperCase();
+ if(!raw)return "";
+ if(/^\d{1,2}$/.test(raw)){
+  const n=Number(raw);
+  if(n>=0&&n<=99)return String(n).padStart(2,"0");
+ }
+ return /^\d{2}$/.test(raw)?raw:"";
+};
+
+const addrLabel=d=>[d.calle,d.altura].filter(Boolean).join(" ").trim()||"Domicilio sin identificar";
+const fullName=r=>[r.apellido,r.nombre].filter(Boolean).join(", ")||"Sin nombre";
+
+function setStatus(t,kind=""){
+ $("saveStatus").className="status "+kind;
+ $("saveStatus").textContent=t;
+}
+
+/* Cada usuario conserva su propio espacio local.
+   Esto evita mezclar datos de diferentes equipos en una misma computadora. */
+function storageKey(){
+ const uid=authUser?.uid||"sin-sesion";
+ return "censo-escolar-"+periodo+"-datos-v3-"+uid;
+}
+
+function referenceStorageKey(){
+ return "censo-escolar-"+periodo+"-referencia-inmutable-v1";
+}
+function offlineAccessKey(username){
+ return "censo-escolar-offline-"+periodo+"-"+String(username||"").toLowerCase();
+}
+function openReferenceDB(){
+ return new Promise((resolve,reject)=>{
+  if(!window.indexedDB){reject(Error("IndexedDB no está disponible en este navegador."));return;}
+  const req=indexedDB.open("CensoEscolarReferencias",1);
+  req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains("bases"))db.createObjectStore("bases");};
+  req.onsuccess=()=>resolve(req.result);
+  req.onerror=()=>reject(req.error||Error("No se pudo abrir el almacenamiento del dispositivo."));
+ });
+}
+async function saveReferenceOnDevice(data){
+ const dbi=await openReferenceDB();
+ try{
+  await new Promise((resolve,reject)=>{
+   const tx=dbi.transaction("bases","readwrite");
+   tx.objectStore("bases").put({data,periodo,archivo:referencePath,guardada:new Date().toISOString()},periodo);
+   tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||Error("No se pudo guardar la referencia en el dispositivo."));
+   tx.onabort=()=>reject(tx.error||Error("Se canceló el guardado de la referencia."));
+  });
+ }finally{dbi.close();}
+}
+async function readReferenceFromDevice(){
+ const dbi=await openReferenceDB();
+ try{
+  return await new Promise((resolve,reject)=>{
+   const tx=dbi.transaction("bases","readonly");
+   const req=tx.objectStore("bases").get(periodo);
+   req.onsuccess=()=>resolve(req.result?.data||null);
+   req.onerror=()=>reject(req.error||Error("No se pudo leer la referencia del dispositivo."));
+  });
+ }finally{dbi.close();}
+}
+function validReferenceData(data){
+ return !!data&&typeof data==="object"&&Array.isArray(data.domicilios)&&
+  (Array.isArray(data.menores)||Array.isArray(data.registros));
+}
+function saveReferenceLocal(data){
+ if(!validReferenceData(data))throw Error("La referencia recibida no tiene el formato esperado.");
+ localStorage.setItem(referenceStorageKey(),JSON.stringify({data,archivo:referencePath,guardada:new Date().toISOString()}));
+}
+function readReferenceLocal(){
+ try{const saved=JSON.parse(localStorage.getItem(referenceStorageKey())||"null");return validReferenceData(saved?.data)?saved.data:null;}catch(_){return null;}
+}
+async function loadReferenceSource(){
+ let data=null,lastError="";
+ // Online: GitHub is checked first. An existing same-period local copy is immutable;
+ // a changed remote file is not allowed to silently replace it.
+ if(navigator.onLine&&referencePath){
+  try{
+   const response=await fetch(referencePath,{cache:"no-store"});
+   if(!response.ok)throw Error("GitHub respondió HTTP "+response.status+".");
+   const remote=await response.json();
+   if(!validReferenceData(remote))throw Error("El JSON de GitHub no contiene una base válida.");
+   const local=readReferenceLocal();
+   if(local){
+    const localText=JSON.stringify(local),remoteText=JSON.stringify(remote);
+    if(localText!==remoteText){
+     data=local;referenceSource="copia local inmutable";
+     $("referenceStatus").textContent="GitHub tiene contenido diferente para el mismo período. Se conserva la referencia local inmutable; no se sobrescribió.";
+    }else{data=local;referenceSource="GitHub verificado + LocalStorage";}
+   }else{
+    data=remote;saveReferenceLocal(remote);referenceSource="GitHub";
+    // IndexedDB is a second, persistent device copy. Failure here does not invalidate localStorage.
+    try{await saveReferenceOnDevice(remote);}catch(e){console.warn("No se pudo crear la copia IndexedDB:",e);}
+   }
+  }catch(e){lastError=e.message;}
+ }
+ if(!data){
+  data=readReferenceLocal();
+  if(data)referenceSource="LocalStorage";
+ }
+ if(!data){
+  try{data=await readReferenceFromDevice();if(validReferenceData(data))referenceSource="almacenamiento del dispositivo (IndexedDB)";else data=null;}
+  catch(e){lastError=lastError||e.message;}
+ }
+ if(!data)throw Error("No hay una copia válida de la base de referencia en GitHub, LocalStorage ni en el dispositivo. "+lastError);
+ // Asegura las dos copias locales, sin reemplazar una referencia ya existente del período.
+ if(!readReferenceLocal())saveReferenceLocal(data);
+ try{await saveReferenceOnDevice(data);}catch(e){console.warn("La referencia está disponible, pero no se pudo actualizar la copia IndexedDB:",e);}
+ return data;
+}
+async function hashOfflinePassword(password,salt){
+ const material=await crypto.subtle.importKey("raw",new TextEncoder().encode(String(password)),"PBKDF2",false,["deriveBits"]);
+ const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(String(salt)),iterations:120000,hash:"SHA-256"},material,256);
+ return [...new Uint8Array(bits)].map(x=>x.toString(16).padStart(2,"0")).join("");
+}
+async function saveOfflineAccess(username,password){
+ if(authRole!=="team"||!authUser?.uid||!crypto?.subtle)return;
+ const salt=Array.from(crypto.getRandomValues(new Uint8Array(16))).map(x=>x.toString(16).padStart(2,"0")).join("");
+ const passwordHash=await hashOfflinePassword(password,salt);
+ const cached={username,uid:authUser.uid,role:authRole,teamId:authTeamId,zoneId,zoneData,radio,manzanas:manzanasEquipo,equipo,validatedAt:Date.now(),salt,passwordHash};
+ localStorage.setItem(offlineAccessKey(username),JSON.stringify(cached));
+}
+function expireOfflineSession(){
+ if(!offlineExpiresAt||Date.now()<offlineExpiresAt)return;
+ stopCloudSync();
+ if(offlineExpiryTimer){clearInterval(offlineExpiryTimer);offlineExpiryTimer=null;}
+ offlineExpired=true;authenticatedReady=false;
+ $("globalActions").classList.add("hidden");$("workspaceScreen").classList.add("hidden");$("dashboard").classList.add("hidden");
+ showLogin("La autorización sin conexión superó las 12 horas. Los cambios pendientes siguen guardados; conectate para validar nuevamente el acceso.");
+}
+function armOfflineExpiryTimer(){
+ if(offlineExpiryTimer){clearInterval(offlineExpiryTimer);offlineExpiryTimer=null;}
+ expireOfflineSession();
+ if(!offlineExpired)offlineExpiryTimer=setInterval(expireOfflineSession,15000);
+}
+function refreshOfflineValidation(){
+ if(offlineMode||!navigator.onLine)return;
+ try{
+  const key=offlineAccessKey(loginUsername),cached=JSON.parse(localStorage.getItem(key)||"null");
+  if(cached&&cached.uid===authUser?.uid){cached.validatedAt=Date.now();localStorage.setItem(key,JSON.stringify(cached));}
+ }catch(error){console.warn("No se pudo actualizar la vigencia offline:",error);}
+}
+async function tryOfflineLogin(username,password,allowNetworkFailure=false){
+ if(navigator.onLine&&!allowNetworkFailure)return false;
+ let cached;
+ try{cached=JSON.parse(localStorage.getItem(offlineAccessKey(username))||"null");}catch(_){return false;}
+ if(!cached||cached.role!=="team"||!cached.uid||!cached.validatedAt)return false;
+ if(Date.now()-Number(cached.validatedAt)>OFFLINE_ACCESS_MS)return false;
+ if(!crypto?.subtle)return false;
+ const candidate=await hashOfflinePassword(password,cached.salt);
+ if(candidate!==cached.passwordHash)return false;
+ offlineMode=true;offlineExpired=false;offlineExpiresAt=Number(cached.validatedAt)+OFFLINE_ACCESS_MS;
+ armOfflineExpiryTimer();
+ authUser={uid:cached.uid};authRole="team";authTeamId=cached.teamId;zoneId=cached.zoneId;
+ zoneData=cached.zoneData;radio=normalizeRadio(cached.radio);manzanasEquipo=(cached.manzanas||[]).map(String);equipo=cached.equipo||authTeamId;
+ authenticatedReady=true;loginUsername=username;
+ $("globalActions").classList.remove("hidden");configureRoleInterface();
+ $("loginSection").classList.add("hidden");$("setupScreen").classList.add("hidden");$("dashboard").classList.add("hidden");$("workspaceScreen").classList.add("hidden");
+ await loadPeriodReference();
+ if(!baseLista){authenticatedReady=false;return false;}
+ $("dashboard").classList.remove("hidden");
+ $("homeTitle").textContent=`Bienvenido/a · ${authTeamId}`;
+ $("homeSubtitle").textContent=`Período ${periodo} · Radio ${radio} · Manzanas ${manzanasEquipo.join(", ")} · Modo sin conexión`;
+ $("homeStatus").className="status warn";
+ $("homeStatus").textContent="Acceso offline autorizado. La validación online vence a las 12 horas; los cambios permanecerán pendientes hasta volver a ingresar con conexión.";
+ setSyncStatus("Sin conexión: se trabaja con la referencia local y las fichas pendientes. Firebase no está disponible.","warn");
+ return true;
+}
+
+function teamCloudCacheKey(){
+ const uid=authUser?.uid||"sin-sesion";
+ return "censo-escolar-"+periodo+"-firebase-cache-"+uid+"-"+zoneId;
+}
+function saveTeamCloudCache(minors){
+ if(authRole!=="team"||!authUser?.uid||!zoneId)return;
+ try{
+  localStorage.setItem(teamCloudCacheKey(),JSON.stringify({periodo,uid:authUser.uid,zoneId,menores:minors||{},guardadoEn:new Date().toISOString()}));
+ }catch(error){console.warn("No se pudo conservar la copia local de Firebase:",error);}
+}
+function readTeamCloudCache(){
+ if(authRole!=="team"||!authUser?.uid||!zoneId)return null;
+ try{
+  const saved=JSON.parse(localStorage.getItem(teamCloudCacheKey())||"null");
+  return saved&&saved.uid===authUser.uid&&saved.zoneId===zoneId&&saved.periodo===periodo&&saved.menores&&typeof saved.menores==="object"?{menores:saved.menores}:null;
+ }catch(_){return null;}
+}
+function pendingStorageKey(){
+ const uid=authUser?.uid||"sin-sesion";
+ return "censo-escolar-"+periodo+"-pendientes-"+uid;
+}
+function readPending(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(pendingStorageKey())||"[]");
+  pendingOps=Array.isArray(saved)?saved.filter(op=>op&&op.collection==="menores"&&!op.deleted):[];
+ }catch(_){pendingOps=[]}
+ persistPending();
+}
+function persistPending(){
+ pendingOps=pendingOps.filter(op=>op&&op.collection==="menores"&&!op.deleted);
+ try{
+  if(pendingOps.length)localStorage.setItem(pendingStorageKey(),JSON.stringify(pendingOps));
+  else localStorage.removeItem(pendingStorageKey());
+ }catch(e){
+  setSyncStatus("No se pudo conservar la cola local de sincronización: "+e.message,"warn");
+ }
+}
+function setSyncStatus(message,kind=""){
+ const el=$("syncStatus");
+ if(el){el.className="status "+kind;el.textContent=message}
+ const home=$("homeSyncInfo");
+ if(home)home.textContent=message;
+}
+function snapshotLocal(){
+ // La comparación necesita una copia independiente: no conservar referencias
+ // a los mismos objetos que luego modifica el formulario.
+ const menores=JSON.parse(JSON.stringify(registros||[]));
+ return {menores:Object.fromEntries(menores.map(x=>[String(x.id),x]))};
+}
+function shallowPatch(before,after){
+ const patch={};
+ const keys=new Set([...Object.keys(before||{}),...Object.keys(after||{})]);
+ keys.forEach(k=>{
+  if(JSON.stringify((before||{})[k])!==JSON.stringify((after||{})[k])){
+   if(Object.prototype.hasOwnProperty.call(after||{},k))patch[k]=after[k];
+  }
+ });
+ return patch;
+}
+function queueOperation(collection,key,payload,deleted=false,baseRecord=null){
+ // Una ficha puede editarse varias veces antes de sincronizarse.
+ // En la cola debe quedar siempre la versión más reciente.
+ const keyText=String(key);
+ const previous=pendingOps.findIndex(op=>op.collection===collection&&String(op.key)===keyText);
+ const operation={
+  opId:id(),collection,key:keyText,payload:payload||{},deleted,
+  baseRecord:baseRecord?JSON.parse(JSON.stringify(baseRecord)):null,
+  createdAt:new Date().toISOString()
+ };
+ if(previous>=0)pendingOps[previous]=operation;
+ else pendingOps.push(operation);
+ persistPending();
+}
+function recordBelongsToCurrentZone(collection,record){
+ if(authRole!=="team")return false;
+ if(collection==="domicilios")return addressBelongsToTeam(record,equipo);
+ if(collection==="menores"){
+  const d=domicilios.find(x=>String(x.id)===String(record.domicilioId));
+  return d?addressBelongsToTeam(d,equipo):
+   (String(record.zonaId||"")===zoneId||String(record.equipoId||"")===authTeamId);
+ }
+ return true;
+}
+function detectAndQueueChanges(){
+ if(!lastLocalSnapshot||authRole!=="team")return;
+ const now=snapshotLocal();
+ const before=lastLocalSnapshot.menores||{},after=now.menores||{};
+ const keys=new Set([...Object.keys(before),...Object.keys(after)]);
+ keys.forEach(key=>{
+  const oldValue=before[key],newValue=after[key];
+  if(JSON.stringify(oldValue)===JSON.stringify(newValue)||!newValue)return;
+  if(!recordBelongsToCurrentZone("menores",newValue))return;
+  if(!["edicion","alta","verificacion"].includes(String(newValue.accionEquipo||"")))return;
+  const ficha={...newValue,id:String(newValue.id||key)};
+  if(!isValidMinorForSave(ficha)){
+   setSyncStatus("Hay una ficha incompleta que no se incorporó a la cola de sincronización. Revisá sexo, fecha de nacimiento, domicilio y escolaridad.","warn");
+   return;
+  }
+  delete ficha.situacion;delete ficha.concurrira;delete ficha.siNoConcurre;
+  if(ficha.ultimoCursoAprobado){ficha.escuela="";ficha.gradoAnio="";}
+  else if(ficha.escuela||ficha.gradoAnio){ficha.ultimoCursoAprobado="";}
+  queueOperation("menores",key,{
+   ...ficha,_periodo:periodo,_zonaId:zoneId,_equipoId:authTeamId,
+   _actualizadoEn:new Date().toISOString(),_actualizadoPor:authUser?.uid||""
+  },false,newValue);
+ });
+ // El baseline también debe quedar desacoplado de los registros editables.
+ lastLocalSnapshot=JSON.parse(JSON.stringify(now));
+ if(pendingOps.length&&cloudSyncReady)flushCloudQueue();
+}
+function saveLocal(){
+ try{
+  // La referencia original no se guarda aquí. Solo se conserva el estado local de domicilios;
+  // las fichas de menores pendientes viven en la cola independiente.
+  localStorage.setItem(storageKey(),JSON.stringify({domicilios,baseMeta}));
+  if(!cloudSnapshotApplying)detectAndQueueChanges();
+  refreshStats();
+  return true;
+ }catch(e){
+  setStatus("No se pudo guardar en este navegador: "+e.message,"warn");
+  return false;
+ }
+}
+function mergeCloudCollection(collection,data){
+ const target=collection==="domicilios"?domicilios:collection==="menores"?registros:historial;
+ const pendingKeys=new Set(pendingOps.filter(x=>x.collection===collection).map(x=>String(x.key)));
+ Object.entries(data||{}).forEach(([key,value])=>{
+  if(!value||typeof value!=="object"||pendingKeys.has(String(key)))return;
+  const item={...value,id:String(value.id||key)};
+  const index=target.findIndex(x=>String(x.id)===String(key));
+  // Firebase almacena solo los campos modificados: fusionar, no reemplazar,
+  // para conservar los campos históricos que siguen viniendo desde GitHub.
+  if(index>=0)target[index]={...target[index],...item};else target.push(item);
+ });
+}
+function mergeCloudSnapshot(data){
+ const minors=(data&&typeof data==="object")?data:{};
+ firebaseConsultSnapshot={menores:minors};
+ saveTeamCloudCache(minors);
+ cloudSnapshotApplying=true;
+ try{
+  mergeCloudCollection("menores",minors);
+  localStorage.setItem(storageKey(),JSON.stringify({domicilios,baseMeta}));
+  lastLocalSnapshot=snapshotLocal();
+ }finally{cloudSnapshotApplying=false}
+ render();
+}
+async function writeCloudOperation(op){
+ if(!cloudRef)throw Error("No hay una ruta de sincronización activa.");
+ if(op.collection!=="menores"||op.deleted)throw Error("Solo se permite guardar fichas de menores.");
+ const ficha={...op.payload,id:String(op.payload.id||op.key)};
+ if(!isValidMinorForSave(ficha)){
+  throw Error("La ficha "+(ficha.apellido||"sin apellido")+" no se sincroniza: revisá sexo, fecha de nacimiento, domicilio y escolaridad. La sobreedad no impide guardar.");
+ }
+ delete ficha.situacion;delete ficha.concurrira;delete ficha.siNoConcurre;
+ if(ficha.ultimoCursoAprobado){ficha.escuela="";ficha.gradoAnio="";}
+ else if(ficha.escuela||ficha.gradoAnio){ficha.ultimoCursoAprobado="";}
+ await cloudRef.child(op.key).set(ficha);
+ const confirm=await cloudRef.child(op.key).once("value");
+ if(!confirm.exists())throw Error("Firebase no devolvió la ficha después de escribirla.");
+ const saved=confirm.val()||{};
+ if(String(saved.id||"")!==String(op.key)){
+  throw Error("Firebase devolvió una ficha con un identificador diferente.");
+ }
+ const mismatches=Object.keys(ficha).filter(key=>JSON.stringify(saved[key])!==JSON.stringify(ficha[key]));
+ if(mismatches.length){
+  throw Error("Firebase no confirmó todos los campos de la ficha: "+mismatches.join(", "));
+ }
+} 
+async function flushCloudQueue(){
+ if(!cloudSyncReady||!cloudRef)return;
+ while(cloudBusy)await new Promise(resolve=>setTimeout(resolve,40));
+ if(!pendingOps.length)return;
+ cloudBusy=true;
+ lastCloudError="";
+ try{
+  while(pendingOps.length){
+   // Las fichas incompletas antiguas permanecen pendientes, pero no bloquean
+   // la sincronización de otras fichas válidas de la misma cola.
+   const validIndex=pendingOps.findIndex(op=>op&&op.collection==="menores"&&!op.deleted&&isValidMinorForSave(op.payload));
+   if(validIndex<0){
+    setSyncStatus("Hay "+pendingOps.length+" ficha(s) pendiente(s) incompleta(s). Revisá sexo, fecha de nacimiento, domicilio y escolaridad. La sobreedad no impide sincronizar.","warn");
+    break;
+   }
+   const op=pendingOps[validIndex];
+   try{
+    await writeCloudOperation(op);
+    pendingOps=pendingOps.filter(x=>x.opId!==op.opId);
+    persistPending();
+    setSyncStatus(`Ficha confirmada en Firebase · ${pendingOps.length} pendiente(s).`,"good");
+   }catch(error){
+    lastCloudError=error?.message||String(error);
+    console.error("Error al guardar ficha en Firebase:",error);
+    setSyncStatus("Firebase rechazó o no confirmó el guardado: "+lastCloudError,"warn");
+    break;
+   }
+  }
+ }finally{cloudBusy=false}
+}
+function stopCloudSync(){
+ if(cloudRef&&cloudListener)cloudRef.off("value",cloudListener);
+ cloudListener=null;cloudRef=null;cloudSyncReady=false;lastLocalSnapshot=null;
+}
+async function startCloudSync(){
+ if(authRole!=="team"||!authUser||!zoneId||offlineMode||!navigator.onLine)return;
+ stopCloudSync();
+ readPending();
+ cloudRef=db.ref(teamMinorsPath());
+ lastLocalSnapshot=snapshotLocal();
+ cloudSyncReady=true;
+ setSyncStatus(`Preparando guardado exclusivo de menores en censos/${periodo}/zonas/${zoneId}/menores…`);
+ cloudListener=snapshot=>{
+  mergeCloudSnapshot(snapshot.val()||{});
+  setSyncStatus(`Conectado a /menores · Período ${periodo} · Zona ${zoneId} · ${pendingOps.length} pendiente(s).`,"good");
+  flushCloudQueue();
+ };
+ cloudRef.on("value",cloudListener,error=>{
+  console.error(error);
+  setSyncStatus("No se pudo leer la zona en Firebase. Revisá las reglas de seguridad: "+error.message,"warn");
+ });
+ if(pendingOps.length)flushCloudQueue();
+}
+window.addEventListener("online",async()=>{
+ if(cloudSyncReady){flushCloudQueue();return;}
+ if(!offlineMode)return;
+ const cachedUser=auth.currentUser;
+ if(!cachedUser){setSyncStatus("Conexión recuperada. Ingresá nuevamente con tu usuario y contraseña para validar el acceso y sincronizar.","warn");return;}
+ const wasWorkspace=!$("workspaceScreen").classList.contains("hidden");
+ try{
+  offlineMode=false;offlineExpired=false;
+  if(offlineExpiryTimer){clearInterval(offlineExpiryTimer);offlineExpiryTimer=null;}
+  await cachedUser.getIdToken(true);
+  await configureAuthenticatedUser(cachedUser);
+  if(authenticatedReady){
+   refreshOfflineValidation();
+   if(wasWorkspace)startWorkspace("field");
+   else startCloudSync();
+   setSyncStatus("Acceso revalidado con Firebase. Se inició la sincronización de las fichas pendientes.","good");
+  }
+ }catch(error){
+  console.error("No se pudo revalidar la sesión al recuperar Internet:",error);
+  setSyncStatus("No se pudo revalidar el acceso. Los cambios pendientes permanecen guardados; ingresá nuevamente.","warn");
+ }
+});
+window.addEventListener("offline",()=>{
+ if(authRole==="team"&&authenticatedReady&&!offlineMode){
+  let cached=null;try{cached=JSON.parse(localStorage.getItem(offlineAccessKey(loginUsername))||"null");}catch(_){cached=null;}
+  stopCloudSync();lastLocalSnapshot=snapshotLocal();
+  offlineMode=true;offlineExpiresAt=Number(cached?.validatedAt||0)+OFFLINE_ACCESS_MS;offlineExpired=false;
+  armOfflineExpiryTimer();
+ }
+ if(authRole==="team")setSyncStatus("Sin conexión. Las fichas se guardan localmente; el acceso offline vence a las 12 horas de la última validación online.","warn");
+});
+function logAction(){
+ // No se registra ni se guarda historial. Se conserva únicamente el guardado local de fichas.
+ historial=[];
+ saveLocal();
+}
+
+function addressPartsOfMinor(r){
+ // Esta función se usa en CONSULTAR/DESCARGAR: no consulta domicilios locales
+ // ni la base de referencia de GitHub. Solo utiliza campos presentes en la ficha de Firebase.
+ let calle=String(r?.calle||r?.domicilioCalle||"").trim();
+ let altura=String(r?.altura||r?.domicilioAltura||"").trim();
+ if(!calle&&!altura){
+  const raw=String(r?.domicilio||r?.domicilioTexto||"").trim();
+  const m=raw.match(/^(.*?)[, ]+((?:S\/?N)|(?:\d+[A-Za-z]?(?:\s*(?:bis|BIS))?))$/i);
+  if(m){calle=m[1].trim();altura=m[2].trim();}else calle=raw;
+ }
+ return {calle,altura};
+}
+function addressOfMinor(r){
+ const parts=addressPartsOfMinor(r);
+ return [parts.calle,parts.altura].filter(Boolean).join(" ")||"Sin domicilio";
+}
+
+function normalizeTeam(value){return norm(value)}
+
+function addressTeams(d){
+ const names=[];
+ if(d.equipoOrigen)names.push(d.equipoOrigen);
+ if(Array.isArray(d.equiposOrigen))names.push(...d.equiposOrigen);
+ if(Array.isArray(d.manzanasAsignadasPorEquipo)){
+  d.manzanasAsignadasPorEquipo.forEach(x=>{
+   if(x?.equipo)names.push(x.equipo);
+  });
+ }
+ return [...new Set(names.map(normalizeTeam).filter(Boolean))];
+}
+
+function getAddressBlock(d){
+ return String(d.manzana??d.manzanaId??d.manzanaOrigen??d.idManzana??d.manzanaCensal??"").trim();
+}
+function addressBelongsToTeam(d,teamName=equipo){
+ if(authRole!=="team")return false;
+ if(normalizeRadio(d.radio)!==radio)return false;
+ const block=getAddressBlock(d);
+ if(block)return manzanasEquipo.map(norm).includes(norm(block));
+ const teamFields=[d.equipoId,d.teamId,d.zonaId,d.equipoOrigen,...(Array.isArray(d.equiposOrigen)?d.equiposOrigen:[])].filter(Boolean).map(String);
+ if(teamFields.includes(authTeamId)||teamFields.includes(zoneId))return true;
+ const assigned=Array.isArray(d.manzanasAsignadasEquipo)?d.manzanasAsignadasEquipo.map(norm):[];
+ if(assigned.length)return assigned.some(x=>manzanasEquipo.map(norm).includes(x));
+ const byTeam=Array.isArray(d.manzanasAsignadasPorEquipo)?d.manzanasAsignadasPorEquipo:[];
+ return byTeam.some(x=>String(x.equipoId||x.equipo||"")===authTeamId && (x.manzanas||[]).some(m=>manzanasEquipo.map(norm).includes(norm(m))));
+}
+
+function teamConfiguration(teamId){
+ const match=String(teamId||"").match(/^equipo(0[1-9]|1[0-5])$/);
+ if(!match)return null;
+ const index=Number(match[1])-1;
+ const config=EQUIPOS[index];
+ if(!config)return null;
+ return {
+  nombre:config.nombre,
+  radio:config.radio,
+  manzanas:[...config.manzanas]
+ };
+}
+
+function showLogin(message="",kind="warn"){
+ currentFirebaseRows=[];currentConsultRows=[];
+ $("globalActions").classList.add("hidden");
+ $("loginSection").classList.remove("hidden");
+ $("setupScreen").classList.add("hidden");
+ $("dashboard").classList.add("hidden");
+ $("workspaceScreen").classList.add("hidden");
+ const status=$("status");
+ status.textContent=message;
+ status.className=message?"status "+kind:"status hidden";
+}
+
+function configureRoleInterface(){
+ const isAdmin=authRole==="admin";
+ $("fieldToolbar").classList.toggle("hidden",isAdmin);
+ $("addAddress").classList.toggle("hidden",isAdmin);
+ $("importBase").classList.toggle("hidden",isAdmin);
+ if(isAdmin){
+  $("territoryStatus").textContent="Acceso administrativo habilitado.";
+ }else{
+  $("territoryStatus").textContent=`Equipo ${authTeamId} · Zona ${zoneId} · Radio ${radio} · Manzanas: ${manzanasEquipo.join(", ")}`;
+ }
+}
+
+async function preloadFirebaseTeamData(){
+ if(authRole!=="team"||!authUser||!zoneId||offlineMode||!navigator.onLine)return;
+ try{
+  const snap=await db.ref(teamMinorsPath()).once("value");
+  firebaseConsultSnapshot={menores:snap.val()||{}};
+  saveTeamCloudCache(firebaseConsultSnapshot.menores);
+ }catch(error){
+  console.warn("No se pudo precargar la base del equipo desde Firebase:",error);
+  firebaseConsultSnapshot=null;
+ }
+}
+
+async function configureAuthenticatedUser(user){
+ if(!user)return;
+ try{
+  authUser=user;
+  const [userSnap,adminTeamSnap,adminZoneSnap,adminUserSnap]=await Promise.all([
+   db.ref("usuarios/"+user.uid).once("value"),
+   db.ref("adminUsuarios/"+user.uid+"/equipoId").once("value"),
+   db.ref("adminUsuarios/"+user.uid+"/zonaId").once("value"),
+   db.ref("adminUsuarios/"+user.uid+"/usuario").once("value")
+  ]);
+  const userData=userSnap.val();
+  const adminData={equipoId:adminTeamSnap.val(),zonaId:adminZoneSnap.val(),usuario:adminUserSnap.val()};
+  if(!userData && loginUsername==="administrador"){
+   authRole="admin";authTeamId="";zoneId="";zoneData=null;
+   equipo="Administrador";radio="";manzanasEquipo=[];
+  }else{
+   if(!userData)throw Error("Firebase autenticó la cuenta, pero no existe usuarios/"+user.uid+". Revisá el registro del usuario.");
+   const role=String(userData.rol||userData.role||"").toLowerCase();
+   if((role==="admin"||role==="administrador") && userData.activo===false)throw Error("La cuenta administrativa figura inactiva.");
+   if(role!=="admin"&&role!=="administrador"&&userData.activo!==true)throw Error("La cuenta figura inactiva en /usuarios.");
+   if(role==="admin"||role==="administrador"){
+   authRole="admin";authTeamId="";zoneId="";zoneData=null;
+   equipo="Administrador";radio="";manzanasEquipo=[];
+  }else if(role==="equipo"||role==="team"){
+   authRole="team";
+   authTeamId=String(userData.equipoId||adminData?.equipoId||"").trim();
+   zoneId=String(userData.zonaId||adminData?.zonaId||"").trim();
+   if(!authTeamId||!zoneId)throw Error("El registro del usuario no indica equipoId y zonaId.");
+   if(adminData?.equipoId && String(adminData.equipoId)!==authTeamId)throw Error("El equipo de /adminUsuarios no coincide con /usuarios.");
+   if(adminData?.zonaId && String(adminData.zonaId)!==zoneId)throw Error("La zona de /adminUsuarios no coincide con /usuarios.");
+   const zoneSnap=await db.ref("zonas/"+zoneId).once("value");
+   zoneData=zoneSnap.val();
+   if(!zoneData)throw Error("No existe zonas/"+zoneId+" en Realtime Database.");
+   if(zoneData.activo!==true)throw Error("La zona asignada figura inactiva.");
+   if(String(zoneData.equipoId||"")!==authTeamId)throw Error("El equipo de /zonas no coincide con el equipo del usuario.");
+   if(String(zoneData.uid||"")!==user.uid)throw Error("El UID de /zonas no coincide con la cuenta autenticada.");
+   radio=normalizeRadio(zoneData.radio);
+   if(!radio)throw Error("La zona no contiene un número de radio válido.");
+   manzanasEquipo=Array.isArray(zoneData.manzanas)?zoneData.manzanas.map(String):Object.values(zoneData.manzanas||{}).map(String);
+   if(!manzanasEquipo.length)throw Error("La zona no tiene manzanas asignadas.");
+   equipo=authTeamId;
+
+   }else{
+    throw Error("El rol registrado en /usuarios no es válido.");
+   }
+  }
+  authenticatedReady=true;
+  if(authRole==="team"){
+   // Primero recupera el trabajo y la cola local del equipo; después consulta Firebase.
+   readPending();
+   try{savedWorkCache=JSON.parse(localStorage.getItem(storageKey())||"null");}catch(_){savedWorkCache=null;}
+  }
+  if(authRole==="team"&&!offlineMode)await preloadFirebaseTeamData();
+  $("globalActions").classList.remove("hidden");
+  configureRoleInterface();
+  $("loginSection").classList.add("hidden");
+  $("setupScreen").classList.add("hidden");
+  $("dashboard").classList.add("hidden");
+  $("workspaceScreen").classList.add("hidden");
+  await loadPeriodReference();
+  $("setupScreen").classList.add("hidden");
+  if(!baseLista)throw Error("No se pudo cargar la base de referencia ni recuperar una copia local. Revisá datos/base_referencia2026-27.json.");
+  $("dashboard").classList.remove("hidden");
+  $("homeTitle").textContent=authRole==="admin"?"Administración del Censo Escolar":`Bienvenido/a · ${authTeamId}`;
+  $("homeSubtitle").textContent=authRole==="admin"?`Período ${periodo} · Administrador`:`Período ${periodo} · Radio ${radio} · Manzanas ${manzanasEquipo.join(", ")}`;
+  $("homeStatus").className="status good";
+  $("homeStatus").textContent=`Base lista: ${domicilios.length} domicilios y ${registros.length} menores disponibles en este dispositivo.`;
+ }catch(error){
+  console.error(error);
+  authenticatedReady=false;
+  await auth.signOut().catch(()=>{});
+  showLogin(error.message);
+  throw error;
+ }
+}
+
+function loadSavedWork(){
+ const x=savedWorkCache||(()=>{try{return JSON.parse(localStorage.getItem(storageKey())||"null");}catch(_){return null;}})();
+ savedWorkCache=null;
+ if(!x)return false;
+ try{
+  const savedAddresses=Array.isArray(x.domicilios)?x.domicilios:[];
+  const byId=new Map(domicilios.map(d=>[String(d.id),d]));
+  savedAddresses.forEach(d=>{
+   if(!d||!d.id)return;
+   const key=String(d.id),base=byId.get(key);
+   if(base)Object.assign(base,d);
+   else if(d.equipoId===authTeamId||d.zonaId===zoneId)domicilios.push(d);
+  });
+  // Migración segura de la versión anterior: solo las fichas marcadas como trabajo de campo
+  // se convierten en pendientes; las fichas originales no se vuelven a guardar localmente.
+  const legacyRecords=Array.isArray(x.registros)?x.registros:(Array.isArray(x.menores)?x.menores:[]);
+  legacyRecords.forEach(r=>{
+   if(!r||!r.id||!recordBelongsToCurrentZone("menores",r))return;
+   if(!["edicion","alta","verificacion"].includes(String(r.accionEquipo||"")))return;
+   const ficha={...r,id:String(r.id)};
+   queueOperation("menores",ficha.id,{...ficha,_periodo:periodo,_zonaId:zoneId,_equipoId:authTeamId},false,ficha);
+  });
+  baseMeta=x.baseMeta||{};
+  return true;
+ }catch(err){console.error(err);return false;}
+}
+function applyPendingToReference(){
+ pendingOps.filter(op=>op.collection==="menores"&&!op.deleted).forEach(op=>{
+  const ficha={...(op.payload||{}),id:String(op.payload?.id||op.key)};
+  const index=registros.findIndex(r=>String(r.id)===String(op.key));
+  if(index>=0)registros[index]={...registros[index],...ficha};
+  else registros.push(ficha);
+ });
+}
+async function loadPeriodReference(){
+ const seq=++loadSequence;
+ periodo=$("period").value;
+ referencePath=PERIODOS[periodo]||"";
+ baseLista=false;
+ $("enterWorkspace").disabled=true;
+ $("referenceStatus").className="status";
+ $("referenceStatus").textContent=`Buscando base de referencia ${referencePath}…`;
+ try{
+  if(!referencePath)throw Error("No hay un archivo de referencia configurado para este período.");
+  // Primero recupera el trabajo local pendiente del equipo.
+  readPending();
+  const data=await loadReferenceSource();
+  if(seq!==loadSequence)return;
+  referenceData=data;
+  importBaseData(data,referencePath);
+  referenceBaseAddresses=JSON.parse(JSON.stringify(domicilios));
+  referenceBaseMinors=JSON.parse(JSON.stringify(registros));
+  baseMeta={archivoReferencia:referencePath,referenciaInmutable:true,fuenteReferencia:referenceSource};
+  loadSavedWork();
+  // Prioridad de los datos: pendientes locales > Firebase (o última copia local) > referencia.
+  if(!firebaseConsultSnapshot||!firebaseConsultSnapshot.menores)firebaseConsultSnapshot=readTeamCloudCache();
+  if(firebaseConsultSnapshot?.menores){
+   mergeCloudCollection("menores",firebaseConsultSnapshot.menores);
+   saveTeamCloudCache(firebaseConsultSnapshot.menores);
+  }
+  applyPendingToReference();
+  baseLista=true;
+  lastLocalSnapshot=snapshotLocal();
+  // Limpia el formato antiguo que guardaba todas las fichas en la base de trabajo local.
+  localStorage.setItem(storageKey(),JSON.stringify({domicilios,baseMeta}));
+  $("referenceStatus").className="status good";
+  $("referenceStatus").textContent=`Referencia original disponible desde ${referenceSource}. ${domicilios.length} domicilios y ${registros.length} menores en memoria. La referencia permanece separada del trabajo del equipo.`;
+  $("enterWorkspace").disabled=!authenticatedReady;
+ }catch(err){
+  if(seq!==loadSequence)return;
+  baseLista=false;
+  $("referenceStatus").className="status warn";
+  $("referenceStatus").textContent=`No se pudo recuperar una base de referencia válida: ${err.message}`;
+  $("enterWorkspace").disabled=true;
+ }
+}
+
+function startWorkspace(mode="field"){
+ if(!authenticatedReady||!authUser){alert("La sesión no está autenticada.");return;}
+ if(!baseLista){alert("No se pudo preparar la base de trabajo.");return;}
+ periodo=$("period").value;
+ sessionId=id();
+ $("dashboard").classList.add("hidden");
+ $("workspaceScreen").classList.remove("hidden");
+ $("workspaceTitle").textContent=authRole==="admin"?"Administración general":equipo;
+ $("workspaceSub").textContent=authRole==="admin"?`Censo ${periodo} · Acceso administrativo`:`Censo ${periodo} · Radio ${radio} · Manzanas: ${manzanasEquipo.join(", ")}`;
+ const radiosPermitidos=authRole==="team"?[radio]:[...new Set(domicilios.map(d=>normalizeRadio(d.radio)).filter(Boolean))];
+ $("addressRadio").innerHTML=radiosPermitidos.map(x=>`<option value="${x}">Radio ${x}</option>`).join("");
+ $("addressRadio").value=radio;
+ $("addressBlock").innerHTML=manzanasEquipo.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("");
+ $("addressBlock").value=manzanasEquipo[0]||"";
+ if(authRole==="team"&&!offlineMode)startCloudSync();
+ else if(offlineMode)setSyncStatus("Modo sin conexión: las fichas se conservan en la cola local hasta revalidar el acceso con Internet.","warn");
+ logAction("inicio_sesion",null,null,"Inicio del espacio de trabajo");
+ changeView("fieldView");
+ render();
+}
+
+function changeView(next){
+ if(authRole!=="admin"&&next!=="fieldView"&&next!=="firebaseView"){
+  alert("Esta sección no está disponible.");
+  return;
+ }
+
+ view=next;
+
+ const isField=view==="fieldView";
+ const isFirebase=view==="firebaseView";
+
+ $("fieldToolbar").classList.toggle("hidden",!isField||authRole==="admin");
+ $("otherToolbar").classList.toggle("hidden",isField||isFirebase);
+
+ $("search").placeholder=isField
+  ?"Buscar calle, altura o apellido de un menor…"
+  :isFirebase
+   ?"Buscar en los datos guardados en Firebase…"
+   :"Buscar apellido, nombre, DNI o domicilio…";
+
+ const labels={
+  generalView:["Base general del censo","Todos los menores y domicilios disponibles en esta sesión."],
+  activityView:["Registro de actividad","Operaciones registradas."],
+  firebaseView:["Consultar · Planilla del equipo",`Origen: Firebase · /${teamMinorsPath()}. Solo fichas guardadas en la base de este equipo; no se consulta GitHub ni la base de referencia.`]
+ };
+
+ if(!isField){
+  $("viewTitle").textContent=labels[view][0];
+  $("viewDescription").textContent=labels[view][1];
+ }
+
+ $("search").value="";
+ render();
+}
+
+document.querySelectorAll("[data-view]").forEach(b=>{
+ b.onclick=()=>changeView(b.dataset.view);
+});
+
+$("addAddress").onclick=()=>openAddress();
+$("cancelAddress").onclick=()=>$("addressDialog").close();
+
+function openAddress(d=null){
+ if(authRole!=="team")return;
+
+ $("addressForm").reset();
+ $("addressKey").value=d?.id||"";
+ $("addressHeading").textContent=d?"Editar domicilio":"Incorporar nuevo domicilio";
+ $("addressStreet").value=d?.calle||"";
+ $("addressNumber").value=d?.altura||"";
+ $("addressRadio").value=normalizeRadio(d?.radio)||radio;
+ $("addressBlock").innerHTML=manzanasEquipo.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("");
+ $("addressBlock").value=d?getAddressBlock(d):(manzanasEquipo[0]||"");
+ $("addressState").value=d?.estadoRelevamiento||d?.estado||"pendiente";
+ $("addressNotes").value=d?.observaciones||"";
+ $("addressDialog").showModal();
+}
+
+$("addressForm").onsubmit=e=>{
+ e.preventDefault();
+
+ if(authRole!=="team"){
+  alert("Solo un equipo censista puede incorporar domicilios.");
+  return;
+ }
+
+ const key=$("addressKey").value;
+
+ const streetValue=$("addressStreet").value.trim();
+ const numberValue=$("addressNumber").value.trim()||"S/N";
+ if(!streetValue){alert("La calle es obligatoria para registrar el domicilio.");$("addressStreet").focus();return;}
+ const data={
+  calle:streetValue,
+  altura:numberValue,
+  radio:normalizeRadio($("addressRadio").value),
+  manzana:String($("addressBlock").value||""),
+  estado:$("addressState").value,
+  estadoRelevamiento:$("addressState").value,
+  observaciones:$("addressNotes").value.trim(),
+  actualizado:new Date().toISOString()
+ };
+
+ if(!data.radio){
+  setStatus("Seleccioná uno de los cinco radios oficiales (01 a 05).","warn");
+  return;
+ }
+
+ if(data.radio!==radio){
+  setStatus("No podés registrar domicilios fuera de tu radio asignado.","warn");
+  return;
+ }
+ if(!manzanasEquipo.map(norm).includes(norm(data.manzana))){
+  setStatus("Seleccioná una de las manzanas asignadas a tu zona.","warn");return;
+ }
+
+ if(key){
+  const d=domicilios.find(x=>x.id===key);
+  if(!d)return;
+
+  const before={...d};
+  Object.assign(d,data);
+
+  logAction("edicion_domicilio",null,before,"Se actualizaron los datos del domicilio",d);
+ }else{
+  const d={
+   ...data,
+   id:id(),
+   equipoId:authTeamId,
+   zonaId:zoneId,
+   equipoOrigen:authTeamId,
+   equiposOrigen:[authTeamId],
+   manzanasAsignadasEquipo:[...manzanasEquipo],
+   manzanasAsignadasPorEquipo:[{equipo,manzanas:[...manzanasEquipo]}],
+   fechaAlta:new Date().toISOString()
+  };
+
+  domicilios.push(d);
+  logAction("alta_domicilio",null,null,"Nuevo domicilio incorporado",d);
+ }
+
+ $("addressDialog").close();
+ saveLocal();
+ setStatus("Domicilio guardado correctamente.","good");
+ render();
+};
+
+function fillSelect(id,options,current="",placeholder="Seleccionar…"){
+ const el=$(id);
+
+ const items=(options||[]).map(x=>
+  typeof x==="object"
+   ?{value:String(x.value??"").trim(),label:String(x.label??x.value??"").trim()}
+   :{value:String(x??"").trim(),label:String(x??"").trim()}
+ ).filter(x=>x.value);
+
+ const unique=[...new Map(items.map(x=>[x.value,x])).values()];
+ const currentValue=String(current??"").trim();
+
+ if(currentValue&&!unique.some(x=>x.value===currentValue)){
+  unique.push({value:currentValue,label:currentValue});
+ }
+
+ el.innerHTML=`<option value="">${esc(placeholder)}</option>`+
+  unique.map(x=>`<option value="${esc(x.value)}">${esc(x.label)}</option>`).join("");
+
+ el.value=currentValue;
+}
+
+function setupRecordCatalogs(minor={}){
+ const cat=window.CENSO_CATALOGOS||{};
+ const schools=[...new Set(registros.map(r=>String(r.escuela||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es"));
+
+ fillSelect("sexo",(cat.sexo||["F","M"]).filter(x=>["F","M"].includes(String(typeof x==="object"?x.value:x).trim().toUpperCase())),minor.sexo||"");
+ fillSelect("escuela",[...(cat.escuelas||[]),"305","EGRESÓ","ABANDONÓ","FALTA EDAD",...schools],minor.escuela||"","Seleccionar institución…");
+ fillSelect("gradoAnio",[...(cat.grados||[]),...registros.map(r=>r.gradoAnio||"")],minor.gradoAnio||"");
+ fillSelect("ultimoCursoAprobado",[...(cat.ultimosCursos||cat.grados||[]),...registros.map(r=>r.ultimoCursoAprobado||"")],minor.ultimoCursoAprobado||"");
+ fillSelect("tipoDiscapacidad",[...(cat.discapacidad||[]),...registros.map(r=>r.tipoDiscapacidad||"")],minor.tipoDiscapacidad||"");
+
+}
+
+function openMinor(d,minor=null){
+ if(authRole!=="team")return;
+
+ currentAddressId=d.id;
+
+ if(minor){
+  openRecordForm(d,minor);
+  return;
+ }
+
+ editingId=null;
+ $("dniLookup").value="";
+ $("dniLookupStatus").className="status hidden";
+ $("dniLookupStatus").textContent="";
+ $("dniMatches").classList.add("hidden");
+ $("dniMatches").innerHTML="";
+ $("dniDialog").showModal();
+ $("dniLookup").focus();
+}
+
+function openRecordForm(d,minor=null,initialDni=""){
+ currentAddressId=d.id;
+ editingId=minor?.id||null;
+
+ $("recordForm").reset();
+ $("dialogHeading").textContent=minor
+  ?"Ficha existente: revisar / actualizar"
+  :"Incorporar menor al domicilio";
+
+ $("recordAddressLabel").textContent=
+  "Domicilio actual: "+addrLabel(d)+" · Radio "+d.radio+
+  (minor?" · Se recuperó una ficha existente en "+addressOfMinor(minor)+". Al guardar, quedará vinculada a este domicilio.":"");
+
+ const fields=["apellido","nombre","dni","observaciones"];
+
+ fields.forEach(k=>{
+  $(k).value=minor?.[k]??(k==="dni"?initialDni:"");
+ });
+
+ $("fechaNacimiento").value=normalizeBirthDate(minor?.fechaNacimiento??minor?.fechaNacimientoOriginal);
+
+ setupRecordCatalogs(minor||{});
+ $("recordKey").value=minor?.id||"";
+ $("recordDialog").showModal();
+}
+
+$("cancelDni").onclick=()=>$("dniDialog").close();
+
+$("withoutDni").onclick=()=>{
+ $("dniDialog").close();
+ const d=domicilios.find(x=>x.id===currentAddressId);
+ if(d)openRecordForm(d,null,"");
+};
+
+$("checkDni").onclick=()=>{
+ const value=digits($("dniLookup").value);
+ const status=$("dniLookupStatus");
+ const host=$("dniMatches");
+
+ host.innerHTML="";
+ host.classList.add("hidden");
+
+ if(!value){
+  status.className="status warn";
+  status.textContent="Ingresá un DNI o elegí «No tengo el DNI» para continuar sin ese dato.";
+  return;
+ }
+
+ const matches=registros.filter(r=>!r.eliminado&&digits(r.dni||r.dniOriginal)===value);
+
+ if(matches.length===1){
+  const d=domicilios.find(x=>x.id===currentAddressId);
+  $("dniDialog").close();
+  if(d)openRecordForm(d,matches[0]);
+  return;
+ }
+
+ if(matches.length>1){
+  status.className="status warn";
+  status.textContent="Encontramos más de una ficha con ese DNI. Elegí cuál corresponde al menor para evitar duplicaciones.";
+
+  matches.forEach(r=>{
+   const b=document.createElement("button");
+   b.type="button";
+   b.className="card";
+   b.style.display="block";
+   b.style.width="100%";
+   b.style.marginTop="8px";
+
+   b.innerHTML=`<strong>${esc(fullName(r))}</strong><small>${esc(addressOfMinor(r))} · Fecha de nacimiento: ${esc(normalizeBirthDate(r.fechaNacimiento??r.fechaNacimientoOriginal)||"Sin dato")}</small>`;
+
+   b.onclick=()=>{
+    const d=domicilios.find(x=>x.id===currentAddressId);
+    $("dniDialog").close();
+    if(d)openRecordForm(d,r);
+   };
+
+   host.appendChild(b);
+  });
+
+  host.classList.remove("hidden");
+  return;
+ }
+
+ status.className="status good";
+ status.textContent="No encontramos ese DNI en la base disponible. Podés completar una ficha nueva.";
+
+ $("dniDialog").close();
+
+ const d=domicilios.find(x=>x.id===currentAddressId);
+ if(d)openRecordForm(d,null,value);
+};
+
+$("dniLookup").addEventListener("keydown",e=>{
+ if(e.key==="Enter"){
+  e.preventDefault();
+  $("checkDni").click();
+ }
+});
+
+$("cancelDialog").onclick=()=>$("recordDialog").close();
+
+$("recordForm").onsubmit=async e=>{
+ e.preventDefault();
+
+ if(authRole!=="team"){
+  alert("Solo un equipo censista puede modificar fichas.");
+  return;
+ }
+
+ const d=domicilios.find(x=>x.id===currentAddressId);
+ if(!d)return;
+
+ if(normalizeRadio(d.radio)!==radio||!addressBelongsToTeam(d,equipo)){
+  alert("No tenés autorización para modificar este domicilio.");
+  return;
+ }
+
+ const fields=[
+  "apellido","nombre","dni","fechaNacimiento","sexo","escuela",
+  "gradoAnio","ultimoCursoAprobado","tipoDiscapacidad","observaciones"
+ ];
+
+ const data={};
+ fields.forEach(k=>data[k]=$(k).value.trim());
+ // La situación no se almacena como campo: la información educativa se expresa
+ // únicamente mediante escuela, grado/año y último curso aprobado.
+ delete data.situacion;
+ delete data.concurrira;
+ delete data.siNoConcurre;
+ if(data.ultimoCursoAprobado){data.escuela="";data.gradoAnio="";}else if(data.escuela||data.gradoAnio){data.ultimoCursoAprobado="";}
+
+ data.dni=digits(data.dni);
+ const rawBirthDate=$("fechaNacimiento").value;
+ data.fechaNacimiento=normalizeBirthDate(rawBirthDate);
+ const sex=String(data.sexo||"").trim().toUpperCase();
+ if(!sex){
+  alert("No se puede guardar la ficha: el campo SEXO es obligatorio. Seleccioná F o M.");
+  $("sexo").focus();
+  return;
+ }
+ if(!["F","M"].includes(sex)){
+  alert("No se puede guardar la ficha: seleccioná SEXO F o M.");
+  $("sexo").focus();
+  return;
+ }
+ if(!rawBirthDate){
+  alert("No se puede guardar la ficha: la FECHA DE NACIMIENTO es obligatoria.");
+  $("fechaNacimiento").focus();
+  return;
+ }
+ if(!isValidBirthDate(data.fechaNacimiento)){
+  alert("No se puede guardar la ficha: ingresá una fecha de nacimiento real y válida.");
+  $("fechaNacimiento").focus();
+  return;
+ }
+ data.sexo=sex;
+ // El domicilio es parte obligatoria de toda ficha; si no hay altura, se normaliza a S/N.
+ const addressStreet=String(d.calle||"").trim();
+ if(!addressStreet){alert("No se puede guardar la ficha: el domicilio no tiene calle. Corregí primero el domicilio.");return;}
+ d.altura=String(d.altura||"").trim()||"S/N";
+ data.calle=addressStreet;data.altura=d.altura;
+ const education=educationalCompletion(data);
+ if(!education.complete){
+  alert("No se puede guardar el relevamiento: completá una de estas alternativas: (A) escuela y grado/año del próximo año, ambos válidos; o (B) último curso aprobado, con un dato válido.");
+  if(!education.school)$("escuela").focus();
+  else if(!education.grade)$("gradoAnio").focus();
+  else $("ultimoCursoAprobado").focus();
+  return;
+ }
+
+ const overAge=ageAtCensusExact(data.fechaNacimiento);
+ if(overAge!==null&&overAge>18){
+  const proceed=confirm(`ATENCIÓN: SOBREEDAD\n\nEsta persona tendrá ${overAge} años al 30/06/2027.\n\nLa ficha SÍ se guardará y sincronizará con Firebase si los demás datos son válidos, pero NO se incluirá en las estadísticas de menores de 0 a 18 años.\n\n¿Deseás continuar con el guardado?`);
+  if(!proceed)return;
+ }
+
+ const duplicate=data.dni
+  ?registros.find(r=>!r.eliminado&&r.id!==editingId&&digits(r.dni||r.dniOriginal)===data.dni)
+  :null;if(duplicate){
+  alert("Ese DNI ya está registrado a nombre de "+fullName(duplicate)+". Para evitar duplicaciones, buscá el DNI desde el primer paso y recuperá esa ficha.");
+  return;
+ }
+
+ data.domicilioId=d.id;
+ data.calle=d.calle;
+ data.altura=d.altura;
+ data.radio=d.radio;
+ data.domicilio=addrLabel(d);
+ data.fechaActualizacion=new Date().toISOString();
+
+ if(editingId){
+  const r=registros.find(x=>x.id===editingId);
+  if(!r)return;
+
+  const before={...r};
+  Object.assign(r,data,{
+   estadoRelevamiento:"editado",
+   accionEquipo:"edicion",
+   equipoId:authTeamId,
+   zonaId:zoneId,
+   fechaIntervencion:new Date().toISOString()
+  });
+  delete r.situacion;delete r.concurrira;delete r.siNoConcurre;
+  logAction("edicion_menor",r,before,"Ficha del menor actualizada",d);
+ }else{
+  const r={
+   ...data,
+   id:id(),
+   estadoRelevamiento:"nuevo",
+   accionEquipo:"alta",
+   equipoId:authTeamId,
+   zonaId:zoneId,
+   fechaAlta:new Date().toISOString(),
+   fechaIntervencion:new Date().toISOString()
+  };
+
+  registros.push(r);
+  d.estado="relevado";
+  d.estadoRelevamiento="relevado";
+
+  logAction("alta_menor",r,null,"Nuevo menor incorporado al domicilio",d);
+ }
+
+ $("recordDialog").close();
+ saveLocal();
+ await flushCloudQueue();
+ if(pendingOps.length)setStatus("Ficha guardada en este dispositivo. Quedó pendiente de sincronización con Firebase.","warn");
+ else setStatus("Ficha guardada y sincronizada con Firebase.","good");
+ render();
+};
+
+function markAddress(d,state){
+ if(authRole!=="team")return;
+
+ if(normalizeRadio(d.radio)!==radio||!addressBelongsToTeam(d,equipo)){
+  alert("No tenés autorización para modificar este domicilio.");
+  return;
+ }
+
+ const before={...d};
+ d.estado=state;
+ d.estadoRelevamiento=state;
+ d.fechaRelevamiento=new Date().toISOString();
+
+ logAction("estado_domicilio",null,before,`Estado actualizado: ${state}`,d);
+ setStatus("Estado del domicilio actualizado.","good");
+ render();
+}
+
+async function verifyMinor(key){
+ if(authRole!=="team")return;
+
+ const r=registros.find(x=>x.id===key);
+ if(!r)return;
+
+ const d=domicilios.find(x=>x.id===r.domicilioId);
+
+ if(!d||!addressBelongsToTeam(d,equipo)||normalizeRadio(d.radio)!==radio){
+  alert("No tenés autorización para modificar esta ficha.");
+  return;
+ }
+
+ if(!String(r.altura||r.domicilioAltura||d.altura||"").trim())r.altura=String(d.altura||"").trim()||"S/N";
+ if(!isValidMinorForSave(r)){
+  alert("Esta ficha tiene datos esenciales pendientes. Corregí sexo, fecha de nacimiento, calle y una de las dos alternativas de escolaridad antes de marcarla como verificada. La sobreedad no impide guardarla.");
+  openMinor(d,r);
+  return;
+ }
+ const before={...r};
+ delete r.situacion;delete r.concurrira;delete r.siNoConcurre;
+ r.estadoRelevamiento="verificado";
+ r.accionEquipo="verificacion";
+ r.equipoId=authTeamId;
+ r.zonaId=zoneId;
+ r.fechaVerificacion=new Date().toISOString();
+ r.fechaIntervencion=r.fechaVerificacion;
+
+ logAction("verificacion_menor",r,before,"Se marcó la ficha como verificada",d);
+ await flushCloudQueue();
+ if(pendingOps.length){
+  setStatus("Ficha marcada como verificada. Quedó pendiente de sincronización con Firebase.","warn");
+ }else{
+  setStatus("Ficha marcada como verificada y guardada en Firebase.","good");
+ }
+ render();
+}
+
+function renderConsultStatistics(rows){
+ const stats=buildCensusStatistics((rows||[]).map(x=>x.r));
+ const names=["TOTAL RADIO ESCOLAR","ASISTEN A ESTA ESCUELA","ASISTEN A OTRA ESCUELA","NO ASISTEN POR EGRESO","NO ASISTEN POR ABANDONO","NO ASISTEN POR FALTA DE EDAD"];
+ const ages=Array.from({length:14},(_,i)=>ageGroupLabel(i));
+ const head=`<thead><tr><th rowspan="2">SITUACIÓN ESCOLAR</th>${ages.map(a=>`<th colspan="2">${esc(a)}</th>`).join("")}</tr><tr>${ages.map(()=>"<th>V</th><th>T</th>").join("")}</tr></thead>`;
+ const schoolRows=names.map((n,i)=>`<tr><th>${n}</th>${stats.school[i].map(v=>`<td>${v.v}</td><td>${v.t}</td>`).join("")}</tr>`).join("");
+ const totalRows=names.map((n,i)=>`<tr><th>${n}</th><td>${stats.totals[i].v}</td><td>${stats.totals[i].t}</td></tr>`).join("");
+ const disabilityNames=["MENTAL","AUDITIVA","VISUAL","MOTRIZ","TOTAL"];
+ const disabilityRows=disabilityNames.map((n,i)=>{const d=i===4?stats.disability[4].total:stats.disability[i];return `<tr><th>${n}</th>${d.map(v=>`<td>${v.v}</td><td>${v.t}</td>`).join("")}</tr>`;}).join("");
+ return `<section class="consult-statistics">
+  <h3>Resumen estadístico de la consulta</h3>
+  <p class="muted">Edades calculadas al 30/06/2027. Se consideran exactamente los registros de esta consulta y su búsqueda.</p>
+  <div class="table-wrap"><table class="stats-screen">${head}<tbody>${schoolRows}</tbody></table></div>
+  <h3>Totales generales</h3><div class="table-wrap"><table class="stats-screen totals-screen"><thead><tr><th>SITUACIÓN ESCOLAR</th><th>V</th><th>T</th></tr></thead><tbody>${totalRows}</tbody></table></div>
+  <h3>Discapacidad por edad</h3><div class="table-wrap"><table class="stats-screen disability-screen"><thead><tr><th rowspan="2">TIPO DE DISCAPACIDAD</th><th colspan="2">0 a 2</th><th colspan="2">3 a 7</th><th colspan="2">8 a 12</th><th colspan="2">13 a 18</th></tr><tr><th>V</th><th>T</th><th>V</th><th>T</th><th>V</th><th>T</th><th>V</th><th>T</th></tr></thead><tbody>${disabilityRows}</tbody></table></div>
+  <p class="muted">V = varones (sexo M) · T = total. Fichas incompletas excluidas: ${stats.incomplete}. Fichas con sobreedad excluidas: ${stats.overAgeCount}. Fichas válidas consideradas: ${stats.validCount}.</p>
+ </section>`;
+}
+
+function render(){
+ const q=norm($("search").value);
+
+ if(view==="fieldView"){
+  let list=domicilios.filter(d=>
+   !d.eliminado&&normalizeRadio(d.radio)===radio&&addressBelongsToTeam(d,equipo)
+  );
+
+  list=list.filter(d=>
+   !q||norm([
+    d.calle,d.altura,addrLabel(d),
+    ...registros.filter(r=>r.domicilioId===d.id).map(fullName)
+   ].join(" ")).includes(q)
+  );
+
+  $("resultCount").textContent=`${list.length} domicilios`;
+
+  $("content").innerHTML=list.length?list.map(d=>{
+   const minors=registros.filter(r=>!r.eliminado&&r.domicilioId===d.id);
+   const state=d.estadoRelevamiento||d.estado;
+   const stateLabel=state==="relevado"?"Relevado":state==="sin_menores"?"Sin menores":"Pendiente";
+   const stateClass=state==="relevado"?"green":state==="sin_menores"?"blue":"amber";
+
+   return `<article class="address-card">
+    <div class="address-head" onclick="toggleAddress('${d.id}')">
+     <div class="address-main">
+      <strong>${esc(addrLabel(d))}</strong>
+      <small>Radio ${esc(normalizeRadio(d.radio))} · ${minors.length} menor${minors.length===1?"":"es"} registrado${minors.length===1?"":"s"}</small>
+     </div>
+     <div class="actions">
+      <span class="pill ${stateClass}">${stateLabel}</span>
+      <button class="mini" onclick="event.stopPropagation();editAddress('${d.id}')">Editar domicilio</button>
+      <span aria-hidden="true">⌄</span>
+     </div>
+    </div>
+    <div class="address-detail hidden" id="detail-${d.id}">
+     <div class="detail-toolbar">
+      <div>
+       <strong>Menores que habitan este domicilio</strong>
+       <div class="muted">${minors.length?"Una ficha por cada menor registrado.":"Todavía no hay menores cargados en este domicilio."}</div>
+      </div>
+      <div class="actions">
+       <button class="primary mini" onclick="openMinorByAddress('${d.id}')">＋ Incorporar menor</button>
+       <button class="mini" onclick="markAddressById('${d.id}','relevado')">Marcar relevado</button>
+       <button class="mini" onclick="markAddressById('${d.id}','sin_menores')">Sin menores</button>
+      </div>
+     </div>
+     ${minors.length?`<div class="table-wrap">
+      <table>
+       <thead><tr><th>Apellido y nombre</th><th>DNI</th><th>Fecha de nacimiento</th><th>Escuela</th><th>Grado / año</th><th>Estado</th><th>Acciones</th></tr></thead>
+       <tbody>${minors.map(r=>`<tr>
+        <td><strong>${esc(fullName(r))}</strong></td>
+        <td>${esc(r.dni||"—")}</td>
+        <td>${esc(r.fechaNacimiento||"—")}</td>
+        <td>${esc(r.escuela||"—")}</td>
+        <td>${esc(r.gradoAnio||"—")}</td>
+        <td><span class="pill ${r.estadoRelevamiento==="verificado"?"green":"amber"}">${r.estadoRelevamiento==="verificado"?"Verificado":r.estadoRelevamiento||"Pendiente"}</span></td>
+        <td><div class="actions">
+         <button class="mini" onclick="editMinorById('${d.id}','${r.id}')">Editar</button>
+         <button class="mini" onclick="verifyMinor('${r.id}')">Queda igual</button>
+        </div></td>
+       </tr>`).join("")}</tbody>
+      </table>
+     </div>`:`<div class="empty">No hay fichas de menores en este domicilio. Podés incorporar una desde el botón superior.</div>`}
+     ${d.observaciones?`<p class="muted">Observaciones: ${esc(d.observaciones)}</p>`:""}
+    </div>
+   </article>`;
+  }).join(""):`<div class="empty">
+   <strong>No hay domicilios asignados a ${esc(equipo)} en el Radio ${esc(radio)}.</strong>
+   <p>Podés incorporar un domicilio de una de tus manzanas asignadas.</p>
+   <button class="primary" onclick="openAddress()">＋ Nuevo domicilio</button>
+  </div>`;
+
+ }else if(view==="firebaseView"){
+  currentConsultRows=[];
+  // CONSULTAR utiliza exclusivamente la copia confirmada de Firebase del equipo.
+  // No mezcla la base de referencia, las fichas locales ni la cola pendiente.
+  const rs=(currentFirebaseRows||[])
+   .filter(r=>r&&typeof r==="object"&&!r.eliminado)
+   .map(r=>({...r}));
+
+  const ageOf=value=>{
+   const age=ageAtCensus(value);
+   return age===null?"":String(age);
+  };
+  const dateForTable=value=>{
+   const iso=normalizeBirthDate(value);
+   const m=iso.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+   return m?`${m[3]}-${m[2]}-${m[1].slice(-2)}`:(value||"");
+  };
+  const tableRows=rs.map((r,i)=>({
+   ord:i+1,r,
+   ...addressPartsOfMinor(r),
+   domicilio:addressOfMinor(r),
+   edad:ageOf(r.fechaNacimiento),
+   fecha:dateForTable(r.fechaNacimiento)
+  })).filter(x=>!q||norm([
+   x.r.apellido,x.r.nombre,x.r.dni,x.domicilio,x.r.sexo,x.r.escuela,
+   x.r.gradoAnio,x.r.ultimoCursoAprobado,x.r.tipoDiscapacidad
+  ].join(" ")).includes(q)).map((x,i)=>({...x,ord:i+1}));
+
+  currentConsultRows=tableRows;
+  const incompleteCount=tableRows.filter(x=>minorObservations(x.r).some(o=>o.essential)).length;
+  $("resultCount").textContent=`${tableRows.length} menores guardados en Firebase · ${incompleteCount} con faltantes esenciales`;
+  $("content").innerHTML=tableRows.length?`<div class="table-wrap"><table class="firebase-table">
+   <thead>
+    <tr>
+     <th rowspan="2">ORD</th><th rowspan="2">APELLIDO</th><th rowspan="2">NOMBRE</th><th rowspan="2">DNI</th>
+     <th rowspan="2" colspan="2">DOMICILIO</th><th rowspan="2">SEXO</th><th rowspan="2">EDAD</th><th rowspan="2">FECHA NAC.</th>
+     <th colspan="2" style="font-style:italic">CONCURRIRÁ</th><th style="font-style:italic">SI NO CONCURRE</th>
+     <th rowspan="2">DISCAPACIDAD</th><th rowspan="2" class="observations-col">OBSERVACIONES</th>
+    </tr>
+    <tr><th>ESCUELA</th><th>GRADO/AÑO</th><th>ÚLTIMO CURSO APROBADO</th></tr>
+   </thead>
+   <tbody>${tableRows.map(x=>`<tr>
+    <td>${x.ord}</td><td>${esc(x.r.apellido||"")}${minorObservations(x.r).some(o=>o.essential)?'<br><span class="pill amber">REVISAR OBSERVACIONES</span>':""}</td><td>${esc(x.r.nombre||"")}</td><td>${esc(x.r.dni||"")}</td>
+    <td>${esc(x.calle||"")}</td><td>${esc(x.altura||"")}</td><td>${esc(x.r.sexo||"")}</td><td>${esc(x.edad)}</td><td>${esc(x.fecha)}</td>
+    <td>${esc(x.r.escuela||"")}</td><td>${esc(x.r.gradoAnio||"")}</td><td>${esc(x.r.ultimoCursoAprobado||"")}</td>
+    <td>${esc(x.r.tipoDiscapacidad||"")}</td><td class="observations-col">${renderMinorObservations(x.r)}</td>
+   </tr>`).join("")}</tbody></table></div>`:`<div class="empty">No hay menores en la planilla asignada a este equipo.</div>`;
+ }else if(view==="generalView"){
+  const rows=registros.filter(r=>
+   !r.eliminado&&(!q||norm([
+    r.apellido,r.nombre,r.dni,addressOfMinor(r),normalizeRadio(r.radio)
+   ].join(" ")).includes(q))
+  );
+
+  $("resultCount").textContent=`${rows.length} menores`;
+
+  $("content").innerHTML=`<div class="table-wrap">
+   <table>
+    <thead><tr><th>Apellido y nombre</th><th>DNI</th><th>Fecha nacimiento</th><th>Domicilio</th><th>Radio</th><th>Escuela</th><th>Grado / año</th></tr></thead>
+    <tbody>${rows.map(r=>`<tr>
+     <td><strong>${esc(fullName(r))}</strong></td>
+     <td>${esc(r.dni||r.dniOriginal||"—")}</td>
+     <td>${esc(r.fechaNacimiento||r.fechaNacimientoOriginal||"—")}</td>
+     <td>${esc(addressOfMinor(r))}</td>
+     <td>${esc(normalizeRadio(r.radio)||"Sin asignar")}</td>
+     <td>${esc(r.escuela||"—")}</td>
+     <td>${esc(r.gradoAnio||"—")}</td>
+    </tr>`).join("")||`<tr><td colspan="7">No hay menores que coincidan con la búsqueda.</td></tr>`}</tbody>
+   </table>
+  </div>`;
+
+ }else{
+  const rows=historial.filter(x=>
+   !q||norm([
+    x.operacion,x.dni,x.menor,x.detalle,x.radio,x.domicilio
+   ].join(" ")).includes(q)
+  );
+
+  $("resultCount").textContent=`${rows.length} operaciones`;
+
+  $("content").innerHTML=`<div class="table-wrap">
+   <table>
+    <thead><tr><th>Fecha y hora</th><th>Equipo / radio</th><th>Operación</th><th>Menor / domicilio</th><th>DNI</th><th>Detalle</th></tr></thead>
+    <tbody>${rows.map(x=>`<tr>
+     <td>${esc(new Date(x.fecha).toLocaleString("es-AR"))}</td>
+     <td>${esc(x.equipo)}<br>Radio ${esc(normalizeRadio(x.radio)||x.radio)}</td>
+     <td><span class="pill blue">${esc(x.operacion)}</span></td>
+     <td>${esc(x.menor||x.domicilio||"—")}</td>
+     <td>${esc(x.dni)}</td>
+     <td>${esc(x.detalle||"")}</td>
+    </tr>`).join("")||`<tr><td colspan="7">No hay operaciones para mostrar.</td></tr>`}</tbody>
+   </table>
+  </div>`;
+ }
+
+ refreshStats();
+}
+
+window.toggleAddress=key=>{
+ const el=$("detail-"+key);
+ if(el)el.classList.toggle("hidden");
+};
+
+window.editAddress=key=>{
+ const d=domicilios.find(x=>x.id===key);
+ if(d&&authRole==="team"&&addressBelongsToTeam(d,equipo))openAddress(d);
+};
+
+window.openAddress=openAddress;
+
+window.openMinorByAddress=key=>{
+ const d=domicilios.find(x=>x.id===key);
+ if(d&&authRole==="team"&&addressBelongsToTeam(d,equipo))openMinor(d);
+};
+
+window.editMinorById=(dkey,rkey)=>{
+ const d=domicilios.find(x=>x.id===dkey);
+ const r=registros.find(x=>x.id===rkey);
+
+ if(d&&r&&authRole==="team"&&addressBelongsToTeam(d,equipo))openMinor(d,r);
+};
+
+window.markAddressById=(key,state)=>{
+ const d=domicilios.find(x=>x.id===key);
+ if(d)markAddress(d,state);
+};
+
+window.verifyMinor=verifyMinor;
+
+function refreshStats(){
+ let ds;
+
+ if(authRole==="admin"){
+  ds=domicilios;
+ }else{
+  ds=domicilios.filter(d=>
+   normalizeRadio(d.radio)===radio&&addressBelongsToTeam(d,equipo)
+  );
+ }
+
+ $("countAddresses").textContent=ds.length;
+ $("countVisited").textContent=ds.filter(d=>
+  ["relevado","sin_menores"].includes(d.estadoRelevamiento||d.estado)
+ ).length;
+
+ const ids=new Set(ds.map(d=>d.id));
+
+ $("countMinors").textContent=registros.filter(r=>
+  !r.eliminado&&ids.has(r.domicilioId)
+ ).length;
+
+ historial=[];
+ $("countLogs").textContent="0";
+}
+
+$("search").oninput=render;
+$("importBase").onclick=()=>$("filePicker").click();
+
+/* Importa la estructura nueva (domicilios + menores) o el formato anterior (registros). */
+function importBaseData(data,filename){
+ let importedAddresses=Array.isArray(data.domicilios)?data.domicilios:[];
+ let importedMinors=Array.isArray(data.menores)
+  ?data.menores
+  :(Array.isArray(data.registros)?data.registros:null);
+
+ if(!importedMinors)throw Error("El archivo no contiene «menores» ni «registros».");
+
+ domicilios=importedAddresses.map(d=>({
+  ...d,
+  id:d.id||id(),
+  radio:normalizeRadio(d.radio),
+  estado:d.estadoRelevamiento||d.estado||"pendiente",
+  estadoRelevamiento:d.estadoRelevamiento||d.estado||"pendiente"
+ }));
+
+ const addressIds=new Set(domicilios.map(d=>d.id));
+ const addressMap=new Map();
+
+ domicilios.forEach(d=>{
+  addressMap.set(norm([d.calle,d.altura,d.radio].join("|")),d);
+ });
+
+ registros=importedMinors.map(source=>{
+  const r={...source};
+  r.id=r.id||r.idReferencia||id();
+
+  let radioMinor=normalizeRadio(r.radio||r.radioOrigen);
+
+  let linked=addressIds.has(r.domicilioId)
+   ?domicilios.find(d=>d.id===r.domicilioId)
+   :null;
+
+  if(!linked){
+   const street=r.calle||r.domicilio||"";
+   const number=r.altura||"";
+   const key=norm([street,number,radioMinor].join("|"));
+
+   linked=addressMap.get(key);
+
+   if(!linked&&(street||number)){
+    linked={
+     id:id(),
+     calle:street,
+     altura:number,
+     domicilio:r.domicilio||"",
+     radio:radioMinor,
+     estado:"pendiente",
+     estadoRelevamiento:"pendiente",
+     observaciones:"",
+     sinAsignacion:!radioMinor
+    };
+
+    domicilios.push(linked);
+    addressMap.set(key,linked);
+    addressIds.add(linked.id);
+   }
+  }
+
+  if(linked){
+   r.domicilioId=linked.id;
+   r.radio=normalizeRadio(linked.radio)||radioMinor;
+  }else{
+   r.radio=radioMinor;
+  }
+
+  r.fechaNacimiento=normalizeBirthDate(r.fechaNacimiento??r.fechaNacimientoOriginal);
+
+  if(r.dni==null&&r.dniOriginal)r.dni=digits(r.dniOriginal);
+
+  return r;
+ });
+
+ const byAddress=new Map();
+
+ registros.forEach(r=>{
+  if(r.domicilioId&&!byAddress.has(r.domicilioId)&&normalizeRadio(r.radio)){
+   byAddress.set(r.domicilioId,normalizeRadio(r.radio));
+  }
+ });
+
+ domicilios.forEach(d=>{
+  if(!normalizeRadio(d.radio)&&byAddress.has(d.id)){
+   d.radio=byAddress.get(d.id);
+   d.radioRecuperadoDesdeMenor=true;
+  }
+ });
+
+ baseMeta={
+  origen:filename,
+  importada:new Date().toISOString(),
+  periodoOrigen:data.periodo||"",
+  archivoReferencia:referencePath||filename,
+  referenciaInmutable:true
+ };
+}
+
+$("filePicker").onchange=async e=>{
+ const f=e.target.files[0];
+ if(!f)return;
+ try{
+  if(authRole!=="team")throw Error("La importación manual está habilitada para los equipos censistas.");
+  if(readReferenceLocal())throw Error("Ya existe una base de referencia para este período. No se puede reemplazar: la referencia es inmutable.");
+  const deviceCopy=await readReferenceFromDevice().catch(()=>null);
+  if(deviceCopy)throw Error("Ya existe una copia de referencia en el dispositivo. No se puede reemplazar durante el mismo período.");
+  const data=JSON.parse(await f.text());
+  if(!validReferenceData(data))throw Error("El archivo no contiene una base de referencia válida.");
+  referenceData=data;
+  referenceSource="archivo seleccionado manualmente";
+  saveReferenceLocal(data);
+  await saveReferenceOnDevice(data);
+  importBaseData(data,f.name);
+  referenceBaseAddresses=JSON.parse(JSON.stringify(domicilios));
+  referenceBaseMinors=JSON.parse(JSON.stringify(registros));
+  baseMeta={archivoReferencia:referencePath,referenciaInmutable:true,fuenteReferencia:referenceSource};
+  loadSavedWork();
+  applyPendingToReference();
+  baseLista=true;
+  lastLocalSnapshot=snapshotLocal();
+  localStorage.setItem(storageKey(),JSON.stringify({domicilios,baseMeta}));
+  const noRadio=domicilios.filter(d=>!normalizeRadio(d.radio)).length;
+  const counts=RADIOS.map(r=>`${r}: ${domicilios.filter(d=>normalizeRadio(d.radio)===r).length}`).join(" · ");
+  setStatus(`Base de referencia guardada. ${registros.length} menores y ${domicilios.length} domicilios. Domicilios por radio: ${counts}. ${noRadio} domicilios sin radio oficial asignado.`,"good");
+  $("referenceStatus").className="status good";
+  $("referenceStatus").textContent="Referencia original guardada en LocalStorage y en el dispositivo.";
+  render();
+ }catch(err){setStatus("No se pudo importar la referencia: "+err.message,"warn");}
+ e.target.value="";
+};
+
+function download(name,obj){
+ const blob=new Blob([JSON.stringify(obj,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download=name;
+ a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1200);
+}
+
+async function saveTeamBase(){
+ if(authRole!=="team"){alert("Esta acción está disponible para los equipos censistas.");return;}
+ try{
+  // Primero asegura que cualquier edición detectada quede en la cola local.
+  detectAndQueueChanges();
+  persistPending();
+  if(offlineMode||!navigator.onLine){
+   setSyncStatus(`Sin conexión: ${pendingOps.length} ficha(s) conservadas en este dispositivo. Se sincronizarán al recuperar Internet y validar la sesión.`,"warn");
+   setStatus("Las fichas ya están guardadas en este dispositivo. La sincronización con Firebase se reintentará al recuperar Internet.","warn");
+   return;
+  }
+  if(!cloudRef||!cloudSyncReady){setSyncStatus("La conexión con Firebase todavía no está lista. Los cambios permanecen guardados localmente.","warn");return;}
+  setSyncStatus("Guardando únicamente las fichas de menores en Firebase…");
+  await flushCloudQueue();
+  if(pendingOps.length){
+   setSyncStatus("No se confirmó el guardado de todas las fichas. Pendientes: "+pendingOps.length+". "+(lastCloudError||"Los cambios siguen conservados en este dispositivo."),"warn");
+   return;
+  }
+  const snap=await cloudRef.once("value");
+  const cloud=snap.val()||{};
+  firebaseConsultSnapshot={menores:cloud};
+  saveTeamCloudCache(cloud);
+  const countMinors=Object.keys(cloud).length;
+  setSyncStatus(`Firebase confirmó la consulta de ${countMinors} ficha(s) en /menores de ${zoneId}. No se guardan domicilios ni historial.`,"good");
+  setStatus("Las fichas de menores quedaron confirmadas en Firebase.","good");
+ }catch(error){
+  lastCloudError=error?.message||String(error);
+  setSyncStatus("No se pudo confirmar el guardado en Firebase: "+lastCloudError,"warn");
+ }
+}
+async function openFirebaseConsult(){
+ if(authRole!=="team"||!authUser||!zoneId){
+  setSyncStatus("La consulta está disponible para el equipo autenticado.","warn");return;
+ }
+ try{
+  let cloudMinors={};
+  const firebasePath=teamMinorsPath();
+  if(!offlineMode&&navigator.onLine){
+   // Lectura directa y exclusiva de la colección de menores guardados en Firebase.
+   // No carga la referencia, no fusiona registros locales y no sincroniza pendientes.
+   const snap=await db.ref(firebasePath).once("value");
+   cloudMinors=snap.val()||{};
+   if(!cloudMinors||typeof cloudMinors!=="object"||Array.isArray(cloudMinors))cloudMinors={};
+   firebaseConsultSnapshot={menores:cloudMinors};
+   saveTeamCloudCache(cloudMinors);
+   setSyncStatus(`Consulta directa de Firebase · ${Object.keys(cloudMinors).length} ficha(s) confirmada(s) · ${firebasePath}.`,"good");
+  }else{
+   const cached=readTeamCloudCache();
+   if(!cached){
+    currentFirebaseRows=[];
+    setSyncStatus("No hay una copia confirmada de Firebase en este dispositivo. Conectate para consultar la base del equipo.","warn");
+    changeView("firebaseView");return;
+   }
+   cloudMinors=cached.menores||{};
+   firebaseConsultSnapshot={menores:cloudMinors};
+   setSyncStatus(`Última copia confirmada de Firebase · ${Object.keys(cloudMinors).length} ficha(s). Sin conexión; no se incluyen pendientes.`,"warn");
+  }
+  // La lista visible se construye únicamente con los hijos de /menores leídos de Firebase.
+  currentFirebaseRows=Object.entries(cloudMinors).map(([key,value])=>({
+   ...(value&&typeof value==="object"?value:{}),id:String(value?.id||key)
+  })).filter(r=>r&&!r.eliminado);
+  changeView("firebaseView");
+ }catch(e){
+  currentFirebaseRows=[];
+  setSyncStatus("No se pudo leer la base del relevamiento en Firebase ("+teamMinorsPath()+"): "+e.message,"warn");
+  changeView("firebaseView");
+ }
+}
+
+$("exportRadio").onclick=()=>{
+ if(authRole!=="team")return;
+
+ const ds=domicilios.filter(d=>
+  normalizeRadio(d.radio)===radio&&addressBelongsToTeam(d,equipo)
+ );
+
+ const ids=new Set(ds.map(d=>d.id));
+ const rs=registros.filter(r=>ids.has(r.domicilioId));
+
+ download(
+  `censo_${periodo}_${authTeamId}_radio_${radio}.json`,
+  {
+   periodo,
+   equipo,
+   radio,
+   manzanasEquipo,
+   fechaExportacion:new Date().toISOString(),
+   domicilios:ds,
+   menores:rs
+  }
+ );
+
+ setStatus("Se generó el respaldo del equipo "+equipo+".","good");
+};
+
+$("exportGeneral").onclick=()=>{
+ if(authRole!=="admin")return;
+
+ download(
+  `censo_${periodo}_base_general.json`,
+  {
+   periodo,
+   fechaExportacion:new Date().toISOString(),
+   domicilios,
+   menores:registros
+  }
+ );
+};
+
+$("exportLog").onclick=()=>{
+ if(authRole!=="admin")return;
+ alert("El historial de actividad está deshabilitado. Solo se guardan fichas de menores.");
+};
+
+function printCompletedCensus(){
+ if(authRole!=="team"){alert("La descarga de la planilla está disponible para los equipos censistas.");return;}
+ if(view!=="firebaseView"){alert("Primero abrí CONSULTAR. La planilla debe reproducir exactamente los registros que aparecen en esa consulta.");return;}
+ const tableRows=currentConsultRows||[];
+ const rows=tableRows.map(x=>x.r),stats=buildCensusStatistics(rows);
+ const date=value=>{const iso=normalizeBirthDate(value),m=iso.match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?`${m[3]}-${m[2]}-${m[1].slice(-2)}`:"";};
+ const cats=["TOTAL RADIO ESCOLAR","ASISTEN A ESTA ESCUELA","ASISTEN A OTRA ESCUELA","NO ASISTEN POR EGRESO","NO ASISTEN POR ABANDONO","NO ASISTEN POR FALTA DE EDAD"];
+ const ages=Array.from({length:14},(_,i)=>ageGroupLabel(i));
+ const schoolHead=`<thead><tr><th rowspan="2" class="row-label">SITUACIÓN ESCOLAR</th>${ages.map(x=>`<th colspan="2">${esc(x)}</th>`).join("")}</tr><tr>${ages.map(()=>"<th>V</th><th>T</th>").join("")}</tr></thead>`;
+ const schoolRows=cats.map((n,i)=>`<tr><th class="row-label">${n}</th>${stats.school[i].map(v=>`<td>${v.v}</td><td>${v.t}</td>`).join("")}</tr>`).join("");
+ const totalRows=cats.map((n,i)=>`<tr><th class="row-label">${n}</th><td>${stats.totals[i].v}</td><td>${stats.totals[i].t}</td></tr>`).join("");
+ const disNames=["MENTAL","AUDITIVA","VISUAL","MOTRIZ","TOTAL"];
+ const disRows=disNames.map((n,i)=>{const d=i===4?stats.disability[4].total:stats.disability[i];return `<tr><th class="row-label">${n}</th>${d.map(v=>`<td>${v.v}</td><td>${v.t}</td>`).join("")}</tr>`;}).join("");
+ $("printArea").innerHTML=`<style>
+ #printArea{color:#111;font:8px Arial,Helvetica,sans-serif}
+ #printArea h1{font-size:15px;margin:0 0 3px}#printArea h2{font-size:12px;margin:0 0 5px}
+ #printArea .meta{text-align:center;font-size:8px;margin:2px 0 8px}
+ #printArea table{border-collapse:collapse;width:100%;table-layout:fixed;margin:5px 0 9px}
+ #printArea th,#printArea td{border:1px solid #555;padding:3px 2px;text-align:center;vertical-align:middle;font-size:6.5px;line-height:1.15}
+ #printArea thead th{background:#e8eef3}#printArea .row-label{width:130px;text-align:left}
+ #printArea .data-table td:nth-child(2),#printArea .data-table td:nth-child(3),#printArea .data-table td:nth-child(5),#printArea .data-table td:nth-child(9),#printArea .data-table td:nth-child(11){text-align:left}
+ #printArea .incomplete{font-size:6px;font-weight:bold}
+ #printArea .print-page-two{break-before:page;page-break-before:always;padding-top:1mm}
+ #printArea .section-title{text-align:center;font-size:10px;font-weight:bold;margin:8px 0 3px}
+ #printArea .stats-table{width:auto;min-width:60%;margin-left:auto;margin-right:auto}
+ #printArea .stats-table th,#printArea .stats-table td{font-size:7px;padding:3px 4px}
+ #printArea .stats-table .row-label{min-width:150px}.note{font-size:7px;text-align:center;margin-top:5px}
+ </style>
+ <section><h1>CENSO ESCOLAR 2026-2027</h1><h2>Escuela N.º 305 · Gral. José de San Martín · Gálvez</h2>
+ <p class="meta">Planilla detallada del: · Radio ${esc(radio)} · Manzanas: ${esc(manzanasEquipo.join(", "))} · Responsable: ${esc(authTeamId)}</p>
+ <table class="data-table"><thead><tr><th rowspan="2">ORD</th><th rowspan="2">APELLIDO</th><th rowspan="2">NOMBRE</th><th rowspan="2">DNI</th><th rowspan="2" colspan="2">DOMICILIO</th><th rowspan="2">SEXO</th><th rowspan="2">EDAD</th><th rowspan="2">FECHA NAC.</th><th colspan="2">CONCURRIRÁ</th><th>SI NO CONCURRE</th><th rowspan="2">DISCAPACIDAD</th></tr><tr><th>ESCUELA</th><th>GRADO/AÑO</th><th>ÚLTIMO CURSO APROBADO</th></tr></thead><tbody>
+ ${(tableRows.length?tableRows.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.r.apellido||"")}${minorObservations(x.r).some(o=>o.essential)?'<div class="incomplete">INCOMPLETO</div>':""}</td><td>${esc(x.r.nombre||"")}</td><td>${esc(x.r.dni||"")}</td><td>${esc(x.calle||"")}</td><td>${esc(x.altura||"")}</td><td>${esc(x.r.sexo||"")}</td><td>${esc(x.edad)}</td><td>${esc(date(x.r.fechaNacimiento))}</td><td>${esc(x.r.escuela||"")}</td><td>${esc(x.r.gradoAnio||"")}</td><td>${esc(x.r.ultimoCursoAprobado||"")}</td><td>${esc(x.r.tipoDiscapacidad||"")}</td></tr>`).join(""):`<tr><td colspan="13">No hay menores registrados para este equipo.</td></tr>`)}
+ </tbody></table><p class="note">La planilla reproduce la consulta activa y su búsqueda. Las fichas incompletas se identifican y se excluyen de las estadísticas.</p></section>
+ <section class="print-page-two"><h1>RESUMEN ESTADÍSTICO · CENSO ESCOLAR 2026-2027</h1><p class="meta">Fecha de referencia de edad: 30/06/2027</p>
+ <div class="section-title">EDADES · SITUACIÓN ESCOLAR</div><table class="stats-table">${schoolHead}<tbody>${schoolRows}</tbody></table>
+ <div class="section-title">TOTALES</div><table class="stats-table"><thead><tr><th class="row-label">SITUACIÓN ESCOLAR</th><th>V</th><th>T</th></tr></thead><tbody>${totalRows}</tbody></table>
+ <div class="section-title">DISCAPACIDAD</div><table class="stats-table"><thead><tr><th rowspan="2" class="row-label">TIPO DE DISCAPACIDAD</th><th colspan="2">0 a 2</th><th colspan="2">3 a 7</th><th colspan="2">8 a 12</th><th colspan="2">13 a 18</th></tr><tr><th>V</th><th>T</th><th>V</th><th>T</th><th>V</th><th>T</th><th>V</th><th>T</th></tr></thead><tbody>${disRows}</tbody></table>
+ <p class="note">V = varones (sexo M) · T = total. Incompletas excluidas: ${stats.incomplete}. Sobreedad excluida: ${stats.overAgeCount}. Válidas: ${stats.validCount}.</p></section>`;
+ // Descarga un documento HTML autónomo con la planilla (página 1) y las
+ // estadísticas de exactamente los mismos registros (página 2). No depende
+ // de ventanas emergentes ni del diálogo de impresión del teléfono.
+ const documentHtml=`<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Censo ${periodo} · ${esc(authTeamId)}</title><style>@page{size:A4 landscape;margin:10mm}body{margin:0;padding:10px;color:#111;font:9px Arial,Helvetica,sans-serif}#printArea{color:#111;font:8px Arial,Helvetica,sans-serif}#printArea h1{font-size:15px;margin:0 0 3px}#printArea h2{font-size:12px;margin:0 0 5px}#printArea .meta{text-align:center;font-size:8px;margin:2px 0 8px}#printArea table{border-collapse:collapse;width:100%;table-layout:fixed;margin:5px 0 9px}#printArea th,#printArea td{border:1px solid #555;padding:3px 2px;text-align:center;vertical-align:middle;font-size:6.5px;line-height:1.15}#printArea thead th{background:#e8eef3}#printArea .row-label{width:130px;text-align:left}#printArea .incomplete{font-size:6px;font-weight:bold}#printArea .print-page-two{break-before:page;page-break-before:always;padding-top:1mm}#printArea .section-title{text-align:center;font-size:10px;font-weight:bold;margin:8px 0 3px}#printArea .stats-table{width:auto;min-width:60%;margin-left:auto;margin-right:auto}#printArea .stats-table th,#printArea .stats-table td{font-size:7px;padding:3px 4px}.note{font-size:7px;text-align:center;margin-top:5px}@media screen{body{max-width:1200px;margin:20px auto;padding:16px}.print-page-two{border-top:2px dashed #999;margin-top:24px;padding-top:24px}}@media print{.print-page-two{break-before:page;page-break-before:always}}</style></head><body><main id="printArea">${$("printArea").innerHTML}</main></body></html>`;
+ const blob=new Blob([documentHtml],{type:"text/html;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download=`censo_${periodo}_${authTeamId}_planilla_y_estadisticas.html`;
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),5000);
+ setStatus("Se descargó la planilla completa con sus estadísticas. Abrí el archivo descargado para imprimirlo o guardarlo como PDF.","good");
+}
+
+$("manualReference").onclick=()=>$("filePicker").click();
+
+function offlineCredentialIsAvailable(){
+ try{
+  const c=JSON.parse(localStorage.getItem(offlineAccessKey($("username").value.trim().toLowerCase()))||"null");
+  return !!c&&c.role==="team"&&!!c.uid&&!!c.validatedAt&&Date.now()-Number(c.validatedAt)<=OFFLINE_ACCESS_MS;
+ }catch(_){return false;}
+}
+function updateOfflineLoginButton(){
+ const b=$("offlineLoginButton");if(!b)return;
+ const offline=!navigator.onLine;
+ const ready=offlineCredentialIsAvailable();
+ b.classList.toggle("hidden",!(offline&&ready));
+ b.disabled=!(offline&&ready);
+ b.textContent=offline?"Ingresar sin conexión":"Ingresar sin conexión (requiere estar sin Internet)";
+ const st=$("offlineStatus");
+ if(st){
+  if(!offline)st.textContent=ready?"Este dispositivo conserva una autorización de 12 horas. Si se pierde la conexión, el ingreso habitual validará el acceso localmente.":"Para habilitar el trabajo sin conexión, ingresá correctamente una vez con Internet desde este dispositivo.";
+  else st.textContent=ready?"Autorización offline vigente. Ingresá con el mismo usuario y contraseña; la app recuperará los datos locales.":"No hay una autorización offline vigente para este usuario, o venció el plazo de 12 horas. Conectate para validar el acceso.";
+ }
+}
+$("username").addEventListener("input",updateOfflineLoginButton);
+window.addEventListener("online",updateOfflineLoginButton);
+window.addEventListener("offline",updateOfflineLoginButton);
+$("offlineLoginButton").onclick=async()=>{
+ const username=$("username").value.trim().toLowerCase(),password=$("password").value;
+ if(!username||!password){showLogin("Ingresá tu usuario y contraseña para validar el acceso sin conexión.");return;}
+ $("offlineLoginButton").disabled=true;
+ try{const ok=await tryOfflineLogin(username,password,false);if(!ok)showLogin("No hay una autorización offline válida para este usuario, o venció el plazo de 12 horas.");}
+ catch(err){showLogin("No se pudo validar el acceso sin conexión: "+(err.message||String(err)));}
+ finally{updateOfflineLoginButton();}
+};
+updateOfflineLoginButton();
+
+$("loginForm").onsubmit=async e=>{
+ e.preventDefault();
+ const username=$("username").value.trim().toLowerCase();
+ loginUsername=username;
+ const password=$("password").value;
+ if(!/^[a-z0-9_-]+$/.test(username)){
+  showLogin("El usuario solo puede contener letras, números, guion y guion bajo.");return;
+ }
+ $("loginButton").disabled=true;
+ $("loginButton").textContent="Verificando acceso…";
+ try{
+  await authReady;
+  const credential=await auth.signInWithEmailAndPassword(username+"@escuela.com",password);
+  offlineMode=false;offlineExpired=false;
+  if(offlineExpiryTimer){clearInterval(offlineExpiryTimer);offlineExpiryTimer=null;}
+  await configureAuthenticatedUser(credential.user);
+  if(authenticatedReady)await saveOfflineAccess(username,password);
+ }catch(error){
+  console.error(error);
+  let offlineAccepted=false;
+  const networkFailure=!navigator.onLine||["auth/network-request-failed","auth/timeout"].includes(error.code)||/network|offline|unavailable|timeout|client is offline/i.test(String(error.message||""));
+  try{offlineAccepted=await tryOfflineLogin(username,password,networkFailure);}catch(offlineError){console.warn(offlineError);}
+  if(!offlineAccepted){
+   const expired=(()=>{try{const c=JSON.parse(localStorage.getItem(offlineAccessKey(username))||"null");return !!c&&Date.now()-Number(c.validatedAt)>OFFLINE_ACCESS_MS;}catch(_){return false;}})();
+   showLogin(expired?"La autorización sin conexión superó las 12 horas. Necesitás conectarte para validar nuevamente el acceso.":(error.code==="auth/invalid-credential"||error.code==="auth/user-not-found"||error.code==="auth/wrong-password"?"Usuario o contraseña incorrectos, o no existe una autorización offline vigente.":"No se pudo iniciar sesión ni validar el acceso sin conexión: "+(error.message||"Error de conexión")));
+  }
+ }finally{
+  $("loginButton").disabled=false;
+  $("loginButton").textContent="Ingresar";
+ }
+};
+
+async function logout(){
+ try{
+  stopCloudSync();
+  await auth.signOut();
+  if(offlineExpiryTimer){clearInterval(offlineExpiryTimer);offlineExpiryTimer=null;}
+  offlineExpiresAt=0;authenticatedReady=false;offlineMode=false;offlineExpired=false;
+  // La credencial offline se conserva hasta 12 horas para permitir un nuevo ingreso sin Internet.
+  authUser=null;authRole="";authTeamId="";zoneId="";zoneData=null;equipo="";radio="";manzanasEquipo=[];
+  showLogin();
+ }catch(error){console.error(error);alert("No se pudo cerrar la sesión. Intentá nuevamente.");}
+}
+$("logoutButton").onclick=logout;
+$("logoutButtonHome").onclick=logout;
+function ensureTeamWorkspace(){
+ if($("workspaceScreen").classList.contains("hidden"))startWorkspace("field");
+}
+$("actionField").onclick=()=>{
+ ensureTeamWorkspace();
+ changeView("fieldView");
+ document.querySelectorAll("#globalActions button").forEach(b=>b.classList.remove("active"));
+ $("actionField").classList.add("active");
+};
+$("actionSave").onclick=()=>{
+ ensureTeamWorkspace();
+ document.querySelectorAll("#globalActions button").forEach(b=>b.classList.remove("active"));
+ $("actionSave").classList.add("active");
+ setTimeout(saveTeamBase,0);
+};
+$("actionConsult").onclick=()=>{
+ ensureTeamWorkspace();
+ document.querySelectorAll("#globalActions button").forEach(b=>b.classList.remove("active"));
+ $("actionConsult").classList.add("active");
+ setTimeout(openFirebaseConsult,0);
+};
+$("actionPrint").onclick=async()=>{ensureTeamWorkspace();if(view!=="firebaseView")await openFirebaseConsult();printCompletedCensus();};
+$("homeField").onclick=()=>$("actionField").click();
+$("homeBase").onclick=()=>$("actionConsult").click();
+$("homeExport").onclick=()=>$("actionSave").click();
+
+$("period").onchange=async()=>{
+ if(!authenticatedReady)return;
+ await loadPeriodReference();
+};
+
+// Instalación PWA: el navegador decide cuándo ofrece el diálogo nativo.
+let deferredInstallPrompt=null;
+const installButton=$("installAppButton");
+const installStatus=$("installStatus");
+function isStandaloneApp(){return window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;}
+let appInstallationConfirmed=false;
+try{appInstallationConfirmed=localStorage.getItem("censo-escolar-pwa-installed")==="1";}catch(_){}
+function refreshInstallUI(){
+ const panel=$("installPanel");
+ if(isStandaloneApp()||appInstallationConfirmed){if(panel)panel.classList.add("hidden");return;}
+ if(panel)panel.classList.remove("hidden");
+ if(deferredInstallPrompt){installButton.disabled=false;installButton.textContent="Instalar Censo Escolar";installStatus.textContent="Tu navegador permite instalar la aplicación. Tocá el botón para agregar el icono.";return;}
+ installButton.disabled=false;installButton.textContent="Cómo instalar la aplicación";
+ const ua=navigator.userAgent||"";
+ if(/iPhone|iPad|iPod/i.test(ua))installStatus.textContent="En iPhone/iPad: tocá Compartir en Safari y elegí “Agregar a pantalla de inicio”.";
+ else if(/Android/i.test(ua))installStatus.textContent="En Android: abrí el menú ⋮ de Chrome y elegí “Instalar aplicación” o “Agregar a pantalla principal”. Si no aparece, esperá a que termine la primera carga con Internet.";
+ else installStatus.textContent="En computadora: buscá el icono Instalar en la barra de direcciones o la opción “Instalar Censo Escolar” en el menú del navegador. La instalación requiere HTTPS y que el service worker esté activo.";
+}
+window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();deferredInstallPrompt=event;refreshInstallUI();});
+window.addEventListener("appinstalled",()=>{deferredInstallPrompt=null;appInstallationConfirmed=true;try{localStorage.setItem("censo-escolar-pwa-installed","1");}catch(_){}refreshInstallUI();});
+installButton.addEventListener("click",async()=>{
+ if(deferredInstallPrompt){
+  deferredInstallPrompt.prompt();
+  try{await deferredInstallPrompt.userChoice;}catch(_){}
+  deferredInstallPrompt=null;refreshInstallUI();return;
+ }
+ refreshInstallUI();
+});
+refreshInstallUI();
+
+// PWA: la primera apertura con Internet instala el shell y conserva los recursos
+// estáticos para volver a abrir el sistema desde el teléfono sin conexión.
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("./sw.js",{scope:"./"})
+   .then(reg=>{
+    console.info("Censo Escolar: service worker registrado.",reg.scope);
+    if(installStatus&&!deferredInstallPrompt&&!isStandaloneApp())installStatus.textContent+=" Se registró el servicio offline; la instalación puede aparecer después de completar la carga.";
+   })
+   .catch(err=>{console.warn("No se pudo registrar el modo sin conexión:",err);if(installStatus)installStatus.textContent="No se pudo activar el modo sin conexión. Revisá que GitHub Pages publique sw.js en la misma carpeta que index.html.";});
+ });
+}
+
+// No se restaura una sesión al abrir el archivo: cada ingreso exige usuario y contraseña.
+showLogin();
+
+</script>
+</body>
+</html>
