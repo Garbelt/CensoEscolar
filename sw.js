@@ -1,6 +1,6 @@
 /* Censo Escolar · caché de aplicación para GitHub Pages */
 const CACHE_PREFIX = "censo-escolar-pwa-";
-const CACHE_VERSION = "2026-27-v7";
+const CACHE_VERSION = "2026-27-v07";
 const APP_CACHE = CACHE_PREFIX + CACHE_VERSION;
 const SCOPE_URL = new URL(self.registration.scope);
 const PRECACHE = [
